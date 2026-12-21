@@ -29,13 +29,11 @@ Choose timed (30–120 seconds) or untimed practice, arithmetic focus, starting 
 
 ## Tracking and privacy
 
-Open Camera settings & calibration and choose Test camera. Face the camera with both shoulders and a selected hand visible per player. Four steady samples and at least 800 ms of tracking are required before the three-second countdown. The round clock starts after the countdown. Use [CV Playground](playground/) to compare raw and filtered positions on the same frames and export aggregate benchmarks.
+Hands is the default tracking mode. It uses the original MediaPipe Hand Landmarker 0.10.14 pipeline with a 640 × 480 camera request, One Euro smoothing and a palm center computed from the wrist and four finger bases. Only the selected hand needs to be visible. The default is right hand. Both hands and two-player split screen are available. Each player must show a selected hand to start a two-player round.
 
-The vision module is vendored from [OpenSportSense SDK v0.2](https://github.com/aaron-ragsdale/OpenSportSense-SDK/tree/426431e5a8a479f9ffb80e7e056cc039baa4bf25/src/vision) in vendor/oss/vision. Keep the whole folder together. The playground uses that same module with a local import and a link back to MathReact.
+Use Camera settings & calibration → Test camera to check the cursor. The default processor is GPU when WebGL 2 passes the performance check, otherwise CPU. GPU initialization errors fall back to CPU. Low-light enhancement starts off. Select Adaptive to brighten dim inference frames. The preview shows delivered video dimensions and estimated image brightness. When tracking drops, the last circle fades for up to 150 ms and loses hit eligibility immediately on the missing detection.
 
-Pose Lite requests 640 × 360 at 30 FPS, with worker inference, GPU preference, CPU fallback and a main-thread fallback. The default cursor follows a single wrist landmark per selected hand, with One Euro smoothing. Fingers and Palm estimate are available for comparison. On a missing detection, the last circle fades for up to 150 ms without triggering hits. The cursor stays independent of wrong-answer screen shake.
-
-Test camera shows the requested resolution and the actual video dimensions delivered by the browser. Image brightness estimates average luma on a 0–255 scale. Adaptive low light applies gamma correction to inference frames when luma drops below 75 and stops at 100. It does not change hardware exposure or the displayed video. Samples older than 250 ms expire. Two players can use up to four circles, assigned by screen half.
+Body pose is an experimental option. It requires visible shoulders and a selected hand per player during startup. The [CV Playground](playground/) benchmarks body pose only. Shared settings, pose inference and the playground use [OpenSportSense SDK v0.2](https://github.com/aaron-ragsdale/OpenSportSense-SDK/tree/426431e5a8a479f9ffb80e7e056cc039baa4bf25/src/vision) in vendor/oss/vision.
 
 Camera processing occurs in the browser; no footage is intentionally uploaded or recorded by the game. The model, runtime and fonts are fetched from external hosts, so first load requires connectivity. Local scores and progress stay in the browser unless exported.
 
