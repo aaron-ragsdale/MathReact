@@ -36,8 +36,8 @@ function workerEngine(){
 }
 
 // One session owns its stream, model and camera callbacks. Create a new session after stop.
-export function createVision(video,options={},onFrame=()=>{},onError=console.error){
-  const opts={...defaults,...options},tracker=createTracker();
+export function createVision(video,options={},onFrame=()=>{},onError=console.error,tracker=createTracker()){
+  const opts={...defaults,...options};
   let stream,model,closed=false,started=false,busy=false,callback,watchdog,lastVideo=-1;
   let submitted=-Infinity,sampled=-Infinity,enhanced=false,epoch=0;
   let since=0,captured=0,processed=0;
@@ -95,7 +95,7 @@ export function createVision(video,options={},onFrame=()=>{},onError=console.err
       stats.width=video.videoWidth;stats.height=video.videoHeight;
       await initialize();
       if(closed)return;
-      since=performance.now();
+      tracker.reset();since=performance.now();
       watchdog=setInterval(()=>{
         if(!document.hidden&&performance.now()-Math.max(since,submitted)>6000&&!busy)fail(Error('No camera frames'));
       },1000);
@@ -105,12 +105,12 @@ export function createVision(video,options={},onFrame=()=>{},onError=console.err
   function schedule(){
     if(!closed)callback=native?video.requestVideoFrameCallback(tick):requestAnimationFrame(tick);
   }
-  function tick(){
+  function tick(timestamp){
     if(closed)return;
     schedule();
     if(video.readyState<2||video.currentTime===lastVideo)return;
     lastVideo=video.currentTime;captured++;stats.frames++;
-    const at=performance.now();
+    const at=Math.max(timestamp,submitted+.01);
     if(at-since>=1000){
       stats.cameraFPS=Math.round(captured*1000/(at-since));stats.fps=Math.round(processed*1000/(at-since));
       since=at;captured=processed=0;
