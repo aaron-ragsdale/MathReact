@@ -33,7 +33,9 @@ Open Camera settings & calibration and choose Test camera. Face the camera with 
 
 The vision module is vendored from [OpenSportSense SDK v0.2](https://github.com/aaron-ragsdale/OpenSportSense-SDK/tree/426431e5a8a479f9ffb80e7e056cc039baa4bf25/src/vision) in vendor/oss/vision. Keep the whole folder together. The playground uses that same module with a local import and a link back to MathReact.
 
-Defaults follow ReactionTimeCV. Pose Lite requests 640 × 360 at 30 FPS, with worker inference, GPU preference, CPU fallback and a main-thread fallback. The right hand controls one circle using the raw center of visible thumb, index and pinky landmarks with wrist fallback. Select Palm estimate or Wrist to change the anchor. One Euro and EMA enable smoothing and speed limiting. Missing hands lose contact on the next result. Samples older than 250 ms expire. Two players can use up to four circles, assigned by screen half.
+Pose Lite requests 640 × 360 at 30 FPS, with worker inference, GPU preference, CPU fallback and a main-thread fallback. The default cursor follows a single wrist landmark per selected hand, with One Euro smoothing. Fingers and Palm estimate are available for comparison. On a missing detection, the last circle fades for up to 150 ms without triggering hits. The cursor stays independent of wrong-answer screen shake.
+
+Test camera shows the requested resolution and the actual video dimensions delivered by the browser. Image brightness estimates average luma on a 0–255 scale. Adaptive low light applies gamma correction to inference frames when luma drops below 75 and stops at 100. It does not change hardware exposure or the displayed video. Samples older than 250 ms expire. Two players can use up to four circles, assigned by screen half.
 
 Camera processing occurs in the browser; no footage is intentionally uploaded or recorded by the game. The model, runtime and fonts are fetched from external hosts, so first load requires connectivity. Local scores and progress stay in the browser unless exported.
 
