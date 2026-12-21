@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathReact | Tracking lab</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>±</i> MathReact</strong><small>Tracking lab</small><a href="../">Original game ↗</a></header>
+<main>
+<section>
+<nav aria-label="Test stage">
+<button data-mode="track" aria-pressed="true">01　Tracking</button>
+<button data-mode="stationary" aria-pressed="false">02　Fixed answers</button>
+<button data-mode="falling" aria-pressed="false">03　Falling answers</button>
+</nav>
+<div id="field">
+<video muted playsinline hidden></video>
+<canvas width="960" height="540" aria-label="Play area"></canvas>
+<div id="intro"><h1>Find your reach</h1><p id="message">Step back until both wrists are in view.</p><button id="start">Start camera</button><button id="mouse">Use mouse or touch</button></div>
+</div>
+<p id="guide" role="status">Raise both hands, hold still, then reach from side to side.</p>
+</section>
+<aside>
+<div class="row"><b>Input</b><button id="reset" hidden>Disconnect</button></div>
+<p id="status">Camera off</p>
+<label>Marker position<select id="anchor"><option value="wrist">Wrist only</option><option value="fingers">Finger average + wrist fallback</option></select></label>
+<label>Camera opacity <output id="percent">65%</output><input type="range" min="0" max="100" value="65" id="opacity"></label>
+<div id="game" hidden>
+<label>Operation<select id="op"><option>+</option><option>−</option><option>×</option><option>÷</option><option value="mixed">Mixed</option></select></label>
+<button id="play">Start 60s round</button>
+</div>
+<div id="compare" hidden><button id="hold">Compare both · 3s hold</button><p id="report" role="status"></p></div>
+<div id="stats">
+<div class="row"><b>Tracking</b><button id="clear">Clear</button></div>
+<dl><dt>Updates / sec</dt><dd id="fps">–</dd><dt>Frame delay</dt><dd id="delay">–</dd><dt>Left marker</dt><dd id="left">–</dd><dt>Right marker</dt><dd id="right">–</dd><dt>Signal losses</dt><dd id="loss">0</dd></dl>
+<small>A loss counts each time a visible marker disappears, including when you leave the frame.</small>
+</div>
+</aside>
+</main>
+<script type="module" src="app.js"></script>
+</html>

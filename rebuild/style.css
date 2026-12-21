@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{background:#0d161c;color:#f3f8f8;font:16px system-ui,sans-serif;margin:auto;width:min(95%,1480px)}
+header,nav,.row,strong{display:flex;align-items:center;gap:14px}
+header{padding:24px 0;border-bottom:1px solid #2b3942;margin-bottom:24px}
+strong{font-size:24px;letter-spacing:-1px;gap:9px}
+i{background:#cbf870;color:#11211a;line-height:34px;width:34px;text-align:center;border-radius:11px;font-style:normal}
+a,#reset,#clear{margin-left:auto;font-size:14px;color:#ceee9a;background:none;padding:0}
+small,p,label,dt{color:#aec0c8}
+main{display:grid;grid-template-columns:minmax(0,1fr) 266px;gap:22px}
+nav{gap:6px;margin-bottom:15px}
+button,select{font:600 14px system-ui;border:0;border-radius:10px;color:inherit;background:#23323b;padding:12px 16px;cursor:pointer}
+button:hover{filter:brightness(1.22)}
+button:disabled{opacity:.45}
+nav button{flex:1}
+[aria-pressed=true],#start,#play{background:#cbf870;color:#102217}
+#field{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(#49589a,#f5a387 67%,#1e4252)}
+canvas{display:block;width:100%;touch-action:none}
+#intro:not([hidden]){position:absolute;inset:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#06192755}
+h1{font-size:clamp(26px,4vw,62px);letter-spacing:-.05em;margin:0}
+#message{color:white;margin:6px 10px 22px;max-width:90%;overflow-wrap:anywhere}
+#mouse{background:none;text-decoration:underline}
+aside{padding:20px;background:#16232c;border-radius:18px;align-self:start}
+label,select,input,#play{display:block;width:100%;margin-top:10px}
+label,#stats{margin-top:20px;font-size:14px}
+#status{font-size:14px;margin-top:5px}
+output{float:right}
+input{accent-color:#cbf870}
+#stats{border-top:1px solid #33444e;padding-top:16px}
+dl{display:grid;grid-template-columns:1fr auto;gap:9px}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#guide{text-align:center;font-size:15px}
+@media(max-width:900px){
+main{grid-template-columns:1fr;gap:0}header{padding:12px 0;margin-bottom:14px}header small{display:none}
+nav button{padding:9px 2px;font-size:12px}#message{margin:4px 6px 9px;font-size:13px}
+#field{border-radius:12px}#guide{font-size:13px}#start,#mouse{padding:8px}
+}
+#hold{margin-top:17px;width:100%;background:#30515b}
+#report{font-size:13px;white-space:pre-line;line-height:1.5}
