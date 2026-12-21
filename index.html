@@ -358,10 +358,15 @@ function stabilizeHand(key,x,y,now){
    return null;
  }
  f.candidate=null;f.rawX=rx;f.rawY=ry;
- const da=lowpassAlpha(5,dt);f.dx+=da*(vx-f.dx);f.dy+=da*(vy-f.dy);
+ const da=lowpassAlpha(2.5,dt);f.dx+=da*(vx-f.dx);f.dy+=da*(vy-f.dy);
  const response=+cfg('alpha'),kind=cfg('filter');
- const alpha=kind==='raw'?1:kind==='ema'?response:lowpassAlpha(1.5+response*5+(.008+response*.055)*Math.max(Math.hypot(f.dx,f.dy),Math.hypot(vx,vy)),dt);
- let mx=(rx-f.x)*alpha,my=(ry-f.y)*alpha;
+ const velocity=Math.hypot(f.dx,f.dy);
+ const alpha=kind==='raw'?1:kind==='ema'?response:lowpassAlpha(1+response*1.5+(.012+response*.05)*Math.max(0,velocity-25),dt);
+ // Fade out the small stationary dead zone as a deliberate reach begins.
+ const distance=Math.hypot(rx-f.x,ry-f.y);
+ const quiet=kind==='euro'?(4-response)*Math.max(0,1-velocity/100):0;
+ const gain=alpha*Math.max(0,1-quiet/Math.max(.001,distance));
+ let mx=(rx-f.x)*gain,my=(ry-f.y)*gain;
  const dist=Math.hypot(mx,my),limit=speed*dt;
  if(speed&&kind!=='raw'&&dist>limit){mx*=limit/dist;my*=limit/dist}
  f.x+=mx;f.y+=my;
@@ -386,18 +391,33 @@ function track(){
   for(const [side,wrist] of [['left',15],['right',16]]){
    if(choice!=='both'&&choice!==side)continue;
    // Pose gives anatomical sides. Mirror only the displayed x coordinate.
-   const points=[pose[wrist+2],pose[wrist+4],pose[wrist+6]].filter(usable);
-   if(!points.length&&usable(pose[wrist]))points.push(pose[wrist]);
-   if(!points.length)continue;
-   const nx=1-points.reduce((sum,p)=>sum+p.x,0)/points.length;
-   const ny=points.reduce((sum,p)=>sum+p.y,0)/points.length;
-   const player=multi?(nx<.5?0:1):0,key=player+':'+side;
-   const score=points.reduce((sum,p)=>sum+(p.visibility??1),0);
-   if(!candidates.has(key)||score>candidates.get(key).score)candidates.set(key,{x:nx*W,y:ny*H,player,side,score});
+   const anchor=pose[wrist];
+   if(!usable(anchor))continue;
+   const x=(1-anchor.x)*W,y=anchor.y*H;
+   const player=multi?(x<W/2?0:1):0,key=player+':'+side;
+   const fingers=[pose[wrist+2],pose[wrist+4],pose[wrist+6]];
+   const score=anchor.visibility??1;
+   if(!candidates.has(key)||score>candidates.get(key).score){
+    candidates.set(key,{x,y,player,side,score,fingers:fingers.every(usable)?fingers:null});
+   }
   }
  }
  const next=[];
- for(const [key,p] of candidates){seen.add(key);const q=stabilizeHand(key,p.x,p.y,now);if(!q)continue;
+ for(const [key,p] of candidates){seen.add(key);const q=stabilizeHand(key,p.x,p.y,now);
+  const f=handFilters.get(key);
+  // Follow the wrist at game speed. Learn the palm offset separately so
+  // a missing fingertip cannot move the cursor to a new center.
+  if(!f.candidate&&p.fingers){
+   const dx=p.fingers.reduce((sum,v)=>sum+(1-v.x)*W-p.x,0)/6;
+   const dy=p.fingers.reduce((sum,v)=>sum+v.y*H-p.y,0)/6;
+   const k=f.offsetAt===undefined?1:1-Math.exp(-Math.min(50,now-f.offsetAt)/110);
+   f.ox=(f.ox??0)*(1-k)+dx*k;
+   f.oy=(f.oy??0)*(1-k)+dy*k;
+  }
+  f.offsetAt=now;
+  if(!q)continue;
+  q.x+=f.ox??0;q.y+=f.oy??0;
+  if(q.x<0||q.x>W||q.y<0||q.y>H)continue;
   if(multi&&(p.player===0?q.x>W/2:q.x<W/2))continue;
   next.push({...q,r:Math.max(16,Math.min(30,W*.025))*+cfg('radius'),palm:1,side:p.side,player:p.player});
  }
