@@ -85,7 +85,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
  <summary>Camera settings &amp; calibration</summary>
  <div class="settings"><label>Tracking mode<select id="trackingMode"><option value="hands">Hands · original</option><option value="pose">Body pose · experimental</option></select></label></div>
  <div class="settings" id="cameraFields"></div>
- <p>Hands tracks the center of your palm. Body pose also needs your shoulders in view. A fading circle means tracking was lost and hits are disabled for that hand. Adaptive low light brightens dim frames for tracking only.</p>
+ <p>Hands tracks the center of your palm. Body pose also needs your shoulders in view. A dashed circle shows the last reliable position or a wrist estimate. Only solid circles can hit targets. Adaptive low light brightens dim frames for tracking only.</p>
  <button class="alt" id="previewBtn">Test camera</button>
  <canvas hidden id="preview" width="640" height="360"></canvas>
  <p id="readout"></p><p id="lighting"></p><p><a style="color:var(--sand)" href="playground/">Compare body pose settings in CV Playground →</a></p>
@@ -331,27 +331,35 @@ function track(){
  }
  const ls=result.landmarks||[],categories=result.handedness||result.handednesses||[];
 
- const candidates=new Map(),seen=new Set(),multi=cfg('players')==='2',choice=cfg('handChoice');
+ const hints=new Map(),candidates=new Map(),seen=new Set(),multi=cfg('players')==='2',choice=cfg('handChoice');
  for(let i=0;i<ls.length;i++){
   const l=ls[i],cat=categories[i]?.[0],label=(cat?.categoryName||cat?.displayName||'').toLowerCase();
   // Inference receives unmirrored camera pixels; only the displayed cursor is mirrored.
   const side=label==='left'?'left':label==='right'?'right':null;
   if(!side||(choice!=='both'&&choice!==side))continue;
   const points=[0,5,9,13,17].map(k=>l[k]);
-  if(points.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)))continue;
+  // A partial hand can guide the display, never a collision.
+  const wrist=points[0];
+  if(points.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))){
+   if(wrist&&wrist.x>=0&&wrist.x<=1&&wrist.y>=0&&wrist.y<=1){
+    const x=(1-wrist.x)*W,y=wrist.y*H;
+    hints.set((multi&&x>=W/2?1:0)+':'+side,{x,y});
+   }
+   continue;
+  }
   const nx=1-points.reduce((a,p)=>a+p.x,0)/points.length,ny=points.reduce((a,p)=>a+p.y,0)/points.length;
   if(nx<0||nx>1||ny<0||ny>1)continue;
   const player=multi?(nx<.5?0:1):0,key=player+':'+side,x=nx*W,y=ny*H,score=cat?.score??0;
-  const old=candidates.get(key);if(!old||score>old.score)candidates.set(key,{x,y,player,side,score});
+  const old=candidates.get(key);if(!old||score>old.score)candidates.set(key,{x,y,player,side,score,offset:{x:x-(1-wrist.x)*W,y:y-wrist.y*H}});
  }
  const next=[];
  for(const [key,p] of candidates){seen.add(key);const q=stabilizeHand(key,p.x,p.y,now);if(!q)continue;
   if(multi&&(p.player===0?q.x>W/2:q.x<W/2))continue;
-  next.push({x:q.x/W,y:q.y/H,side:p.side,player:p.player});
+  next.push({x:q.x/W,y:q.y/H,side:p.side,player:p.player,offset:p.offset});
  }
  for(const [key,f] of handFilters)if(!seen.has(key)&&now-f.seen>250)handFilters.delete(key);
 
- receiveFrame({at:now,ready:!multi||new Set(next.map(p=>p.player)).size===2,hands:next},stats);
+ receiveFrame({at:now,hints,ready:!multi||new Set(next.map(p=>p.player)).size===2,hands:next},stats);
 }
  return {start,stop,track,stats,reset(){handFilters.clear()}};
 }
@@ -387,26 +395,38 @@ const sdk=import('./vendor/oss/vision/index.js').then(module=>{
  });
  updateControls();return module;
 }).catch(()=>null);
-// Only current measurements enter hit testing. Faded circles are visual feedback.
+// Render a short-lived guide separately from the live collision list.
 const recentCircles=new Map();
+const FRESH_MS=250,HOLD_MS=500,FADE_MS=250;
 function clearHandFilters(){recentCircles.clear();vision?.reset();stable=false}
-function updateCircles(points,at,now){
- const visible=new Set();
+function updateCircles(points,at,now,hints){
+ for(const item of recentCircles.values())item.lost??=Math.min(now,item.at+FRESH_MS);
  for(const p of points){
   const key=p.player+':'+p.side;
-  visible.add(key);recentCircles.set(key,{p,at,lost:null});
+  recentCircles.set(key,{p,at,lost:null,guide:p});
  }
  for(const [key,item] of recentCircles){
-  if(!visible.has(key))item.lost??=now;
+  if(item.lost===null)continue;
+  const wrist=hints?.get(key);
+  if(!wrist||!item.p.offset)continue;
+  const x=wrist.x+item.p.offset.x,y=wrist.y+item.p.offset.y;
+  if(x<0||x>W||y<0||y>H||Math.hypot(x-item.guide.x,y-item.guide.y)>W*.15)continue;
+  if(cfg('players')==='2'&&Number(x>=W/2)!==item.p.player)continue;
+  item.guide={...item.p,x,y};
  }
 }
 function drawLost(now,context,draw){
  for(const [key,item] of recentCircles){
+  // An interrupted video stream may stop producing callbacks altogether.
+  if(item.lost===null&&now-item.at>=FRESH_MS)item.lost=item.at+FRESH_MS;
   if(item.lost===null)continue;
-  const remaining=Math.min(item.lost+150,item.at+250)-now;
-  if(remaining<=0){recentCircles.delete(key);continue}
-  context.save();context.globalAlpha=.55*Math.min(1,remaining/150);
-  draw(item.p);context.restore();
+  const age=now-item.lost;
+  if(age>=HOLD_MS+FADE_MS){recentCircles.delete(key);continue}
+  context.save();
+  context.globalAlpha=.75*Math.min(1,(HOLD_MS+FADE_MS-age)/FADE_MS);
+  context.setLineDash([7,5]);
+  draw(item.guide);
+  context.restore();
  }
 }
 function stopCam(){
@@ -425,8 +445,8 @@ function receiveFrame(frame,stats){
  if(!vision||(!previewing&&(!playing||paused)))return;
  lastInference=frame.at;
  const r=Math.max(16,Math.min(30,W*.025))*circleSize;
- hands=frame.hands.map(p=>({x:p.x*W,y:p.y*H,side:p.side,player:p.player,r,palm:1}));
- updateCircles(hands,frame.at,performance.now());
+ hands=frame.hands.map(p=>({x:p.x*W,y:p.y*H,side:p.side,player:p.player,offset:p.offset,r,palm:1}));
+ updateCircles(hands,frame.at,performance.now(),frame.hints);
  stable=frame.ready&&hands.length>0;
  if(hands.length)lastHand=frame.at;
  if(previewing){
@@ -484,8 +504,9 @@ function showPreview(input,now){
   g.fillStyle='#e5ff75';g.fill();g.fillStyle='#071b20';g.textAlign='center';g.font='bold 13px sans-serif';
   g.fillText(p.side==='right'?'R':'L',p.x*w/W,p.y*h/H+4);
  }
- drawLost(now,g,circle);
- if(now-lastHand<250)hands.forEach(circle);
+ const displayedAt=performance.now();
+ drawLost(displayedAt,g,circle);
+ if(displayedAt-lastHand<FRESH_MS)hands.forEach(circle);
 }
 cv.addEventListener('pointermove',e=>{if(mode==='mouse')mouse={x:e.clientX,y:e.clientY}});
 cv.addEventListener('pointerdown',e=>{if(mode==='mouse')mouse={x:e.clientX,y:e.clientY}});
@@ -529,7 +550,8 @@ function frame(now){
   if(S.shake>0){S.shake-=dt;ctx.translate((Math.random()-.5)*10,(Math.random()-.5)*10)}
   ctx.drawImage(bg(playing?S.level:startLevel),0,0,W,H);
   if(fade>0){ctx.globalAlpha=fade;ctx.drawImage(bg(prevL),0,0,W,H);ctx.globalAlpha=1;fade=Math.max(0,fade-dt*.8)}
-  const P=mode==='cam'?(performance.now()-lastHand<250?hands:[]):(mouse?[mouse]:[]);
+  const displayedAt=performance.now();
+  const P=mode==='cam'?(displayedAt-lastHand<FRESH_MS?hands:[]):(mouse?[mouse]:[]);
   if(playing&&!paused&&countdownUntil===Infinity){
     if(stable&&P.length){
       countdownUntil=now+3000;$('#count span').textContent='GET READY';$('#count strong').textContent='3';
@@ -576,7 +598,7 @@ function frame(now){
   // Keep wrong-answer screen shake off the tracking overlay.
   ctx.restore();ctx.save();
   if(playing&&!paused){
-    if(mode==='cam')drawLost(now,ctx,drawPointer);
+    if(mode==='cam')drawLost(displayedAt,ctx,drawPointer);
     P.forEach(drawPointer);
   } if(playing&&paused&&(S.style!=='memory'||S.active>=S.memoryUntil))S.bubbles.forEach(b=>drawBubble(b,T));
   ctx.restore();
