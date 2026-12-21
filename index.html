@@ -63,32 +63,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #preview[hidden],#readout:empty{display:none}
 #count{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;z-index:3;text-align:center;font-weight:800;letter-spacing:.12em;text-shadow:0 3px 15px #000}
 #count strong{display:block;font-size:clamp(90px,22vmin,180px);color:var(--sand);line-height:1.1}
-/* One 16:9 playfield. Only its CSS size changes on rotation or resize. */
-#stage{position:fixed;inset:0;margin:auto;width:min(100vw,177.777778vh);height:min(100vh,56.25vw);container-type:inline-size}
-@supports(height:100dvh){#stage{width:min(100vw,177.777778dvh);height:min(100dvh,56.25vw)}}
-#stage #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#stage{position:fixed;inset:0}
 #v{display:none}
-#stage #hud{position:absolute;padding:1cqw 0 0}
-#stage #q{font-size:5.3cqw;max-width:75%;white-space:nowrap}
-#stage #stats{font-size:1.5cqw;margin-top:.6cqw;gap:.65cqw}
-#stage #stats span{font-size:inherit;padding:.45cqw 1.1cqw}
-#stage #rushInfo,#stage #fx{font-size:1.45cqw;margin-top:.4cqw;text-shadow:0 1px 5px #000}
-#stage #rushInfo:not(:empty){display:table;margin-inline:auto;padding:.15em .6em;background:#03141cbb;border-radius:12px}
-#stage #prog{margin-top:.55cqw;width:36%;height:.5cqw}
-#stage #menuBtn,#stage #pauseBtn{position:absolute;top:1.4cqw;bottom:auto;font-size:clamp(12px,1.6cqw,18px);padding:.7em 1em}
-#stage #menuBtn{left:1.4cqw}#stage #pauseBtn{right:1.4cqw}
-#stage #count,#stage #toast,#stage #hint{position:absolute}
-#stage #hint{bottom:4%;width:max-content;max-width:90%;font-size:clamp(12px,1.8cqw,20px)}
-#stage #count{width:85%;font-size:clamp(13px,2cqw,22px)}
-#stage #count strong{font-size:14cqw}
-#stage #toast{font-size:7cqw}
-@media(max-width:650px) and (orientation:portrait){
- #stage #hud{top:auto;bottom:calc(100% + 10px)}
- #stage #q{font-size:clamp(22px,7vw,40px);max-width:100%}
- #stage #stats{font-size:11px}#stage #stats span{padding:4px 6px}
- #stage #rushInfo,#stage #fx{font-size:12px}
- #stage #menuBtn,#stage #pauseBtn{top:calc(100% + 12px)}
-}
+#compareLink{display:inline-block;color:var(--sand);font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:10px}
 </style>
 </head>
 <body>
@@ -106,10 +83,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <section id="menu">
   <div class="eyebrow">MOVE · THINK · REACT</div><h1>Math<b>React</b></h1>
   <p>Pop the bubble with the right answer using your hand. Reach toward a bubble with your selected hand. Both hands are enabled by default. Keep your shoulders and hands in view for body pose. Each selected hand controls one circle. Wrong bubbles cost points; streaks earn bonuses. Catch ❄️ to freeze the bubbles and the timer, ⏱️ for +5 seconds and ⭐ for double points. Avoid 💣 (−15), 🌫️ (hides the numbers) and ⚡ (speeds up the bubbles).</p>
-  <div class="row"><button class="alt" id="tourBtn">Quick walkthrough</button><button class="alt" id="historyBtn">Progress dashboard</button></div><div class="settings"><label>Game style<select id="style"><option value="classic">Falling answers</option><option value="reverse">Equation Rush</option><option value="target">Stationary targets</option><option value="memory">Memory Math</option></select></label><label>Target changes every<select id="interval"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label><label>Adaptive difficulty<select id="adaptive"><option value="off">Off</option><option value="on">On</option></select></label><label>Players<select id="players"><option value="1">Solo</option><option value="2">Two players · split screen</option></select></label></div><details id="teacher"><summary>Teacher mode · custom questions</summary><p>One equation and answer per line, separated by =. Example: 7 × 8 = 56. Use only arithmetic and numbers. Custom questions apply to falling, stationary and memory modes.</p><textarea id="custom" rows="4" placeholder="7 × 8 = 56&#10;12 + 9 = 21"></textarea><label><input type="checkbox" id="useCustom"> Use custom questions</label></details><div class="row" id="modes" role="group" aria-label="Game mode"></div>
+  <div class="row"><button class="alt" id="tourBtn">Quick walkthrough</button><button class="alt" id="historyBtn">Progress dashboard</button><a id="compareLink" href="playground/compare.html">Compare models on one clip ↗</a></div><div class="settings"><label>Game style<select id="style"><option value="classic">Falling answers</option><option value="reverse">Equation Rush</option><option value="target">Stationary targets</option><option value="memory">Memory Math</option></select></label><label>Target changes every<select id="interval"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label><label>Adaptive difficulty<select id="adaptive"><option value="off">Off</option><option value="on">On</option></select></label><label>Players<select id="players"><option value="1">Solo</option><option value="2">Two players · split screen</option></select></label></div><details id="teacher"><summary>Teacher mode · custom questions</summary><p>One equation and answer per line, separated by =. Example: 7 × 8 = 56. Use only arithmetic and numbers. Custom questions apply to falling, stationary and memory modes.</p><textarea id="custom" rows="4" placeholder="7 × 8 = 56&#10;12 + 9 = 21"></textarea><label><input type="checkbox" id="useCustom"> Use custom questions</label></details><div class="row" id="modes" role="group" aria-label="Game mode"></div>
   <div class="row" id="tiers" role="group" aria-label="Difficulty"></div>
   <div class="row" id="levels" role="group" aria-label="Starting level"></div>
-  <div class="row" id="opts"></div><div class="settings"><label>Math focus<select id="focus"><option value="auto">Level progression</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select></label><label>Round length<select id="duration"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label>Tracking model<select id="trackingMode"><option value="full" selected>Pose Full · ReactionTimeCV</option><option value="hands">Hands</option><option value="lite">Pose Lite</option><option value="heavy">Pose Heavy</option></select></label><label>Hands<select id="handChoice"><option value="right">Right hand</option><option value="left">Left hand</option><option value="both" selected>Both hands</option></select></label><label>Camera view<select id="view"><option value="background" selected>Full playfield</option><option value="corner">Corner</option><option value="hidden">Hidden</option></select></label><label>Camera opacity <output id="opacityValue">100%</output><input id="opacity" type="range" min="0" max="100" value="100" step="1"></label><label>Tracking responsiveness <output id="alphaOut">0.75</output><input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.75"></label><label>Tracking filter<select id="filter"><option value="euro">Adaptive · One Euro</option><option value="ema">EMA</option><option value="raw" selected>Raw</option></select></label><label>Max hand speed<select id="maxHandSpeed"><option value="400">400 px/s</option><option value="600">600 px/s</option><option value="1000">1000 px/s</option><option value="0" selected>Unlimited</option></select></label><label>Bubble speed<select id="speed"><option value="0.65">Relaxed</option><option value="1" selected>Normal</option><option value="1.4">Fast</option></select></label></div><details id="calibration">
+  <p id="modelHint" hidden>MoveNet tracks one player using the wrists. Choose a MediaPipe model for two players.</p><div class="row" id="opts"></div><div class="settings"><label>Math focus<select id="focus"><option value="auto">Level progression</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select></label><label>Round length<select id="duration"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label>Tracking model<select id="trackingMode"><option value="full" selected>Pose Full · ReactionTimeCV</option><option value="hands">Hands</option><option value="lightning">MoveNet Lightning</option><option value="thunder">MoveNet Thunder</option><option value="lite">Pose Lite</option><option value="heavy">Pose Heavy</option></select></label><label>Hands<select id="handChoice"><option value="right">Right hand</option><option value="left">Left hand</option><option value="both" selected>Both hands</option></select></label><label>Camera view<select id="view"><option value="background" selected>Full playfield</option><option value="corner">Corner</option><option value="hidden">Hidden</option></select></label><label>Camera opacity <output id="opacityValue">30%</output><input id="opacity" type="range" min="0" max="100" value="30" step="1"></label><label>Tracking responsiveness <output id="alphaOut">0.75</output><input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.75"></label><label>Tracking filter<select id="filter"><option value="euro">Adaptive · One Euro</option><option value="ema">EMA</option><option value="raw" selected>Raw</option></select></label><label>Max hand speed<select id="maxHandSpeed"><option value="400">400 px/s</option><option value="600">600 px/s</option><option value="1000">1000 px/s</option><option value="0" selected>Unlimited</option></select></label><label>Bubble speed<select id="speed"><option value="0.65">Relaxed</option><option value="1" selected>Normal</option><option value="1.4">Fast</option></select></label></div><details id="calibration">
  <summary>Camera settings &amp; calibration</summary>
  <div class="settings">
  <label id="anchorField">Cursor anchor<select id="anchor"><option value="9">Middle finger base</option><option value="5">Index finger base</option><option value="palm">Palm · original</option></select></label>
@@ -118,7 +95,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
  <p>Pose Full uses ReactionTimeCV’s raw finger center by default. Keep your shoulders and hands in view. In Hands mode, adjust the shift to move the circle toward your palm. A dashed circle indicates lost tracking. Only solid circles can hit targets. Adaptive low light brightens dim frames for tracking only.</p>
  <button class="alt" id="previewBtn">Test camera</button>
  <canvas hidden id="preview" width="640" height="360"></canvas>
- <p id="readout"></p><p id="lighting"></p><p><a style="color:var(--sand)" href="playground/">Compare body pose settings in CV Playground →</a></p>
+ <p id="readout"></p><p id="lighting"></p><p><a style="color:var(--sand)" href="playground/">Test live tracking in CV Playground →</a></p>
 </details>
 <p class="micro">Camera processing stays in your browser. No account needed.</p>
   <div class="row" style="margin-top:20px">
@@ -172,7 +149,7 @@ function gen(L,D){
 }
 
 /* ---------- State ---------- */
-const W=cv.width,H=cv.height;
+let W=innerWidth,H=innerHeight;
 let mode='menu',playing=false,lastHand=0;
 let S={},bgs=[],prevL=1,fade=0,pts=[],floats=[],hands=[],mouse=null;
 let startLevel=1,timed=true,tier=0,sfx=true,power=true,paused=false,lastPop=0,loading=false,lastInference=0; const cfg=id=>$('#'+id).value; $('#alpha').oninput=()=>$('#alphaOut').value=cfg('alpha');
@@ -181,7 +158,23 @@ const best=()=>{try{return +localStorage.getItem(bk())||0}catch(e){return 0}};
 
 $('#opacity').oninput=()=>{$('#opacityValue').textContent=cfg('opacity')+'%'};
 $('#view').onchange=()=>{$('#opacity').disabled=cfg('view')==='hidden'};
-addEventListener('resize',()=>{mouse=null;resetContacts()});
+function sizeGame(){
+ const sx=innerWidth/W,sy=innerHeight/H;
+ W=innerWidth;H=innerHeight;
+ const scale=Math.min(devicePixelRatio||1,1.5);
+ cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
+ ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+ bgs=[];
+ for(const p of [...(S.bubbles||[]),...(S.items||[]),...pts,...floats]){
+  p.x*=sx;p.y*=sy;
+  if(p.bx!=null)p.bx*=sx;
+  if(p.vy!=null)p.vy*=sy;
+  if(p.r!=null)p.r*=Math.min(W,H)/Math.min(W/sx,H/sy);
+ }
+ mouse=null;hands=[];lastHand=0;
+}
+sizeGame();
+addEventListener('resize',()=>{sizeGame();clearHandFilters();vision?.reset()});
 
 function begin(){
   const custom=parseCustom();if($('#useCustom').checked&&cfg('style')!=='reverse'&&!custom.length){$('#status').textContent='Enter at least one valid custom equation first.';stopCam();$('#end').style.display='none';$('#menu').style.display='flex';return} if(cfg('players')==='2'&&mode!=='cam'){$('#status').textContent='Two-player mode requires the camera.';return}
@@ -415,15 +408,21 @@ function track(){
 const preview=$('#preview'),previewCtx=preview.getContext('2d');
 let vision=null,previewing=false,settings=null,stable=false;
 const usingHands=()=>cfg('trackingMode')==='hands';
+const moveNetMode=()=>['lightning','thunder'].includes(cfg('trackingMode'));
 function trackingHint(){
+ if(moveNetMode())return 'Keep your shoulders and selected wrists visible';
  return usingHands()?'Show your '+(cfg('handChoice')==='both'?'hands':cfg('handChoice')+' hand')+' to the camera':'Hold still with shoulders and selected hands in view';
 }
 function updateControls(){
+ const single=moveNetMode();
+ if(single)$('#players').value='1';
+ $('#players').querySelector('[value="2"]').disabled=single;
+ $('#modelHint').hidden=!single;
  $('#anchorField').style.display=usingHands()?'':'none';
  $('#shiftField').style.display=usingHands()&&cfg('anchor')!=='palm'?'':'none';
- for(const name of ['point','engine']){
+ for(const name of ['point','engine','confidence']){
   const el=document.querySelector('#cameraFields [name="'+name+'"]');
-  if(el)el.parentElement.style.display=usingHands()?'none':'';
+  if(el)el.parentElement.style.display=(name==='confidence'?single:usingHands()||(name==='point'&&single))?'none':'';
  }
 }
 $('#anchor').onchange=()=>{
@@ -510,7 +509,7 @@ function receiveFrame(frame,stats){
  if(previousSample)previousSample.points=previousSample.points.filter(p=>
   frame.hands.some(h=>h.player===p.player&&h.side===p.side));
  lastInference=frame.at;
- const r=(usingHands()?Math.max(16,Math.min(30,W*.025)):18*Math.min(W/960,H/540))*circleSize;
+ const r=Math.max(16,Math.min(30,W*.025))*circleSize;
  hands=frame.hands.map(p=>({x:p.x*W,y:p.y*H,side:p.side,player:p.player,offset:p.offset,r,palm:1}));
  updateCircles(hands,frame.at,performance.now(),frame.hints);
  stable=frame.ready&&hands.length>0;
@@ -538,6 +537,7 @@ async function startCam(test=false){
   if(!previewing){
    st.textContent='Opening camera and loading '+$('#trackingMode').selectedOptions[0].textContent+'…';
    const options={...settings.read(),model:cfg('trackingMode')};circleSize=options.radius;desiredHeight=options.resolution||(usingHands()?480:options.model==='lite'?360:540);
+   if(moveNetMode())options.point='wrist';
    const match=!usingHands()&&cfg('players')==='1'&&cfg('filter')==='raw'&&options.point==='centroid';
    const tracker=match?(await import('./reaction-tracker.js')).createReactionTracker():undefined;
    vision=usingHands()?handSession(options):lib.createVision(vid,{...options,players:+cfg('players'),hand:cfg('handChoice'),
@@ -633,7 +633,7 @@ function drawCamera(){
  const opacity=+cfg('opacity')/100;
  if(!opacity)return;
  const corner=cfg('view')==='corner';
- const w=corner?160:W,h=corner?90:H;
+ const w=corner?Math.min(W*.28,160):W,h=corner?w*9/16:H;
  ctx.save();ctx.globalAlpha=opacity;
  ctx.translate(corner?W-12:W,corner?H-h-12:0);ctx.scale(-1,1);
  ctx.drawImage(vid,0,0,w,h);
@@ -663,10 +663,7 @@ function drawBubble(b,t){
 }
 function drawPointer(p){
   const r=p.r||26;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);
-  if(p.palm&&!usingHands()){
-    ctx.fillStyle='rgba(140,247,255,.65)';ctx.strokeStyle='#e2fcff';ctx.lineWidth=2;
-    ctx.fill();ctx.stroke();return;
-  }
+  
   if(p.palm){ctx.fillStyle='rgba(245,185,131,.18)';ctx.fill()}
   ctx.lineWidth=p.palm?4:3;ctx.strokeStyle='#fff';ctx.shadowColor='#F5B983';ctx.shadowBlur=p.palm?22:10;ctx.stroke();ctx.shadowBlur=0;
 }
@@ -823,7 +820,7 @@ $('#spotSkip').onclick=closeSpot;
 menu.addEventListener('scroll',queueSpot,{passive:true});addEventListener('resize',queueSpot);
 document.addEventListener('keydown',e=>{if(!tourOpen)return;if(e.key==='Escape'){e.preventDefault();closeSpot()}else if(e.key==='ArrowRight'){e.preventDefault();$('#spotNext').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('#spotBack').click()}else if(e.key==='Tab'){const buttons=[...card.querySelectorAll('button:not(:disabled)')];const i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus()}});
 
-const modelLabels={full:'Pose Full',lite:'Pose Lite',heavy:'Pose Heavy',hands:'Hands',pointer:'Mouse / touch'};
+const modelLabels={lightning:'MoveNet Lightning',thunder:'MoveNet Thunder',full:'Pose Full',lite:'Pose Lite',heavy:'Pose Heavy',hands:'Hands',pointer:'Mouse / touch'};
 const modeNames={classic:'Falling Answers',reverse:'Equation Rush',target:'Stationary Targets',memory:'Memory Math'};
 const roundAccuracy=r=>Math.round(100*(Number(r.right)||0)/Math.max(1,(Number(r.right)||0)+(Number(r.wrong)||0)+(Number(r.missed)||0)));
 function exportProgress(rows){const u=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='mathreact-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
