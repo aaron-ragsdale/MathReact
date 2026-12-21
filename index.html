@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--night);color:#fff;font-family:Inter,system-ui,sans-serif;touch-action:none;user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#v{position:fixed;right:14px;bottom:14px;width:176px;border-radius:14px;transform:scaleX(-1);opacity:.85;display:none;border:2px solid rgba(255,255,255,.5);z-index:3}
+
 #hud{position:fixed;inset:0 0 auto 0;padding:max(14px,env(safe-area-inset-top)) 16px 0;text-align:center;pointer-events:none;z-index:2}
 #q{display:inline-block;font-weight:800;font-size:clamp(40px,8vw,92px);letter-spacing:-.02em;line-height:1.05;padding:.12em .45em;border-radius:.35em;background:rgba(3,4,17,.45);backdrop-filter:blur(6px);text-shadow:0 2px 12px rgba(0,0,0,.4)}
 #q.pulse{animation:pop .35s ease-out}
@@ -39,7 +39,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .res{display:flex;gap:30px;flex-wrap:wrap;margin:22px 0}.res div{font-weight:200;font-size:clamp(44px,8vw,96px);line-height:1}.res small{display:block;font:500 14px Inter;color:var(--mist);margin-top:8px}
 @media (prefers-reduced-motion:reduce){#q.pulse{animation:none}}
 
-:root{--sand:#e5ff75;--mist:#c1d7d2} #menu,#end{background:linear-gradient(120deg,#071b20f7,#12353ce8);padding:clamp(18px,4vw,64px);justify-content:flex-start;gap:5px} .eyebrow{font-size:12px;font-weight:800;letter-spacing:.24em;color:var(--sand)} h1{font-size:clamp(48px,9vw,110px)} #menu p,#end p{margin:12px 0;max-width:65ch;font-size:15px} .settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;max-width:940px;margin:12px 0}.settings label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mist);background:#ffffff0b;border:1px solid #ffffff20;border-radius:12px;padding:10px}.settings select{background:#102c32;color:white;padding:8px;border:1px solid #ffffff30;border-radius:7px;font:inherit}.settings input{accent-color:var(--sand)} .lv.sel{background:var(--sand);color:#102c32;border-color:var(--sand)} .lv{font-size:13px}.micro{font-size:12px!important} #pauseBtn{position:fixed;right:14px;top:14px;z-index:4;border:1px solid #ffffff50;background:#071b20;color:white;border-radius:99px;padding:10px 16px;cursor:pointer} #v.background{inset:0;width:100%;height:100%;object-fit:fill;opacity:.28;z-index:1;pointer-events:none;border:0;border-radius:0} #v{pointer-events:none} #stats{flex-wrap:wrap;gap:5px} #stats span{font-size:12px} #q{font-size:clamp(32px,6vw,68px)} #hint{max-width:90vw;text-align:center;bottom:12px} #menu,#end{touch-action:pan-y;user-select:text} @media(max-width:600px){#menuBtn,#pauseBtn{top:auto;bottom:10px} #hint{bottom:60px} #v:not(.background){width:110px;bottom:58px} .settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{--sand:#e5ff75;--mist:#c1d7d2} #menu,#end{background:linear-gradient(120deg,#071b20f7,#12353ce8);padding:clamp(18px,4vw,64px);justify-content:flex-start;gap:5px} .eyebrow{font-size:12px;font-weight:800;letter-spacing:.24em;color:var(--sand)} h1{font-size:clamp(48px,9vw,110px)} #menu p,#end p{margin:12px 0;max-width:65ch;font-size:15px} .settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;max-width:940px;margin:12px 0}.settings label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mist);background:#ffffff0b;border:1px solid #ffffff20;border-radius:12px;padding:10px}.settings select{background:#102c32;color:white;padding:8px;border:1px solid #ffffff30;border-radius:7px;font:inherit}.settings input{accent-color:var(--sand)} .lv.sel{background:var(--sand);color:#102c32;border-color:var(--sand)} .lv{font-size:13px}.micro{font-size:12px!important} #pauseBtn{position:fixed;right:14px;top:14px;z-index:4;border:1px solid #ffffff50;background:#071b20;color:white;border-radius:99px;padding:10px 16px;cursor:pointer}   #stats{flex-wrap:wrap;gap:5px} #stats span{font-size:12px} #q{font-size:clamp(32px,6vw,68px)} #hint{max-width:90vw;text-align:center;bottom:12px} #menu,#end{touch-action:pan-y;user-select:text} @media(max-width:600px){#menuBtn,#pauseBtn{top:auto;bottom:10px} #hint{bottom:60px}  .settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 #teacher{max-width:940px;background:#ffffff0b;padding:12px;border:1px solid #ffffff25;border-radius:12px} #teacher textarea{display:block;width:100%;background:#102c32;color:white;border:1px solid #ffffff40;border-radius:8px;padding:10px;font:inherit;margin:8px 0} #teacher summary{cursor:pointer;font-weight:800} dialog{background:#102c32;color:white;border:1px solid #ffffff40;border-radius:18px;padding:24px;max-width:min(680px,92vw);max-height:85vh;overflow:auto;margin:auto;touch-action:pan-y} dialog::backdrop{background:#000b} dialog p{margin:12px 0;line-height:1.5} dialog table{width:100%;border-collapse:collapse;font-size:13px} dialog td,dialog th{padding:8px;border-bottom:1px solid #ffffff20;text-align:left} .tour-focus{outline:3px solid #e5ff75;outline-offset:5px} #rushInfo{font-weight:800;color:#e5ff75;margin-top:5px;font-size:14px} #menu,#end{overscroll-behavior:contain} #menu .settings{margin:6px 0} 
 .settings{grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;max-width:1100px}.settings label{font-size:14px;padding:12px;gap:9px;min-width:0}.settings select{font-size:16px;min-height:48px;width:100%;padding:10px 12px;cursor:pointer}.settings select:focus-visible{outline:2px solid var(--sand);outline-offset:2px}.settings select:disabled{opacity:.55}
@@ -63,10 +63,37 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #preview[hidden],#readout:empty{display:none}
 #count{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;z-index:3;text-align:center;font-weight:800;letter-spacing:.12em;text-shadow:0 3px 15px #000}
 #count strong{display:block;font-size:clamp(90px,22vmin,180px);color:var(--sand);line-height:1.1}
+/* One 16:9 playfield. Only its CSS size changes on rotation or resize. */
+#stage{position:fixed;inset:0;margin:auto;width:min(100vw,177.777778vh);height:min(100vh,56.25vw);container-type:inline-size}
+@supports(height:100dvh){#stage{width:min(100vw,177.777778dvh);height:min(100dvh,56.25vw)}}
+#stage #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#v{display:none}
+#stage #hud{position:absolute;padding:1cqw 0 0}
+#stage #q{font-size:5.3cqw;max-width:75%;white-space:nowrap}
+#stage #stats{font-size:1.5cqw;margin-top:.6cqw;gap:.65cqw}
+#stage #stats span{font-size:inherit;padding:.45cqw 1.1cqw}
+#stage #rushInfo,#stage #fx{font-size:1.45cqw;margin-top:.4cqw;text-shadow:0 1px 5px #000}
+#stage #rushInfo:not(:empty){display:table;margin-inline:auto;padding:.15em .6em;background:#03141cbb;border-radius:12px}
+#stage #prog{margin-top:.55cqw;width:36%;height:.5cqw}
+#stage #menuBtn,#stage #pauseBtn{position:absolute;top:1.4cqw;bottom:auto;font-size:clamp(12px,1.6cqw,18px);padding:.7em 1em}
+#stage #menuBtn{left:1.4cqw}#stage #pauseBtn{right:1.4cqw}
+#stage #count,#stage #toast,#stage #hint{position:absolute}
+#stage #hint{bottom:4%;width:max-content;max-width:90%;font-size:clamp(12px,1.8cqw,20px)}
+#stage #count{width:85%;font-size:clamp(13px,2cqw,22px)}
+#stage #count strong{font-size:14cqw}
+#stage #toast{font-size:7cqw}
+@media(max-width:650px) and (orientation:portrait){
+ #stage #hud{top:auto;bottom:calc(100% + 10px)}
+ #stage #q{font-size:clamp(22px,7vw,40px);max-width:100%}
+ #stage #stats{font-size:11px}#stage #stats span{padding:4px 6px}
+ #stage #rushInfo,#stage #fx{font-size:12px}
+ #stage #menuBtn,#stage #pauseBtn{top:calc(100% + 12px)}
+}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<div id="stage">
+<canvas id="c" width="960" height="540"></canvas>
 <video id="v" playsinline muted></video>
 <div id="hud"><div id="q">–</div>
   <div id="stats"><span id="tm"></span><span id="lv"></span><span id="sc"></span><span id="st"></span></div>
@@ -75,13 +102,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="count" hidden role="status"><span>GET READY</span><strong></strong></div><div id="toast"></div>
 <div id="hint">Raise your hand so the camera can see it</div>
 
+</div>
 <section id="menu">
   <div class="eyebrow">MOVE · THINK · REACT</div><h1>Math<b>React</b></h1>
   <p>Pop the bubble with the right answer using your hand. Reach toward a bubble with your selected hand. Both hands are enabled by default. Keep your shoulders and hands in view for body pose. Each selected hand controls one circle. Wrong bubbles cost points; streaks earn bonuses. Catch ❄️ to freeze the bubbles and the timer, ⏱️ for +5 seconds and ⭐ for double points. Avoid 💣 (−15), 🌫️ (hides the numbers) and ⚡ (speeds up the bubbles).</p>
   <div class="row"><button class="alt" id="tourBtn">Quick walkthrough</button><button class="alt" id="historyBtn">Progress dashboard</button></div><div class="settings"><label>Game style<select id="style"><option value="classic">Falling answers</option><option value="reverse">Equation Rush</option><option value="target">Stationary targets</option><option value="memory">Memory Math</option></select></label><label>Target changes every<select id="interval"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label><label>Adaptive difficulty<select id="adaptive"><option value="off">Off</option><option value="on">On</option></select></label><label>Players<select id="players"><option value="1">Solo</option><option value="2">Two players · split screen</option></select></label></div><details id="teacher"><summary>Teacher mode · custom questions</summary><p>One equation and answer per line, separated by =. Example: 7 × 8 = 56. Use only arithmetic and numbers. Custom questions apply to falling, stationary and memory modes.</p><textarea id="custom" rows="4" placeholder="7 × 8 = 56&#10;12 + 9 = 21"></textarea><label><input type="checkbox" id="useCustom"> Use custom questions</label></details><div class="row" id="modes" role="group" aria-label="Game mode"></div>
   <div class="row" id="tiers" role="group" aria-label="Difficulty"></div>
   <div class="row" id="levels" role="group" aria-label="Starting level"></div>
-  <div class="row" id="opts"></div><div class="settings"><label>Math focus<select id="focus"><option value="auto">Level progression</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select></label><label>Round length<select id="duration"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label>Tracking model<select id="trackingMode"><option value="full" selected>Pose Full · ReactionTimeCV</option><option value="hands">Hands</option><option value="lite">Pose Lite</option><option value="heavy">Pose Heavy</option></select></label><label>Hands<select id="handChoice"><option value="right">Right hand</option><option value="left">Left hand</option><option value="both" selected>Both hands</option></select></label><label>Camera view<select id="view"><option value="corner">Corner</option><option value="background">Background</option><option value="hidden">Hidden</option></select></label><label>Tracking responsiveness <output id="alphaOut">0.75</output><input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.75"></label><label>Tracking filter<select id="filter"><option value="euro">Adaptive · One Euro</option><option value="ema">EMA</option><option value="raw" selected>Raw</option></select></label><label>Max hand speed<select id="maxHandSpeed"><option value="400">400 px/s</option><option value="600">600 px/s</option><option value="1000">1000 px/s</option><option value="0" selected>Unlimited</option></select></label><label>Bubble speed<select id="speed"><option value="0.65">Relaxed</option><option value="1" selected>Normal</option><option value="1.4">Fast</option></select></label></div><details id="calibration">
+  <div class="row" id="opts"></div><div class="settings"><label>Math focus<select id="focus"><option value="auto">Level progression</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select></label><label>Round length<select id="duration"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label>Tracking model<select id="trackingMode"><option value="full" selected>Pose Full · ReactionTimeCV</option><option value="hands">Hands</option><option value="lite">Pose Lite</option><option value="heavy">Pose Heavy</option></select></label><label>Hands<select id="handChoice"><option value="right">Right hand</option><option value="left">Left hand</option><option value="both" selected>Both hands</option></select></label><label>Camera view<select id="view"><option value="background" selected>Full playfield</option><option value="corner">Corner</option><option value="hidden">Hidden</option></select></label><label>Camera opacity <output id="opacityValue">100%</output><input id="opacity" type="range" min="0" max="100" value="100" step="1"></label><label>Tracking responsiveness <output id="alphaOut">0.75</output><input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.75"></label><label>Tracking filter<select id="filter"><option value="euro">Adaptive · One Euro</option><option value="ema">EMA</option><option value="raw" selected>Raw</option></select></label><label>Max hand speed<select id="maxHandSpeed"><option value="400">400 px/s</option><option value="600">600 px/s</option><option value="1000">1000 px/s</option><option value="0" selected>Unlimited</option></select></label><label>Bubble speed<select id="speed"><option value="0.65">Relaxed</option><option value="1" selected>Normal</option><option value="1.4">Fast</option></select></label></div><details id="calibration">
  <summary>Camera settings &amp; calibration</summary>
  <div class="settings">
  <label id="anchorField">Cursor anchor<select id="anchor"><option value="9">Middle finger base</option><option value="5">Index finger base</option><option value="palm">Palm · original</option></select></label>
@@ -144,21 +172,23 @@ function gen(L,D){
 }
 
 /* ---------- State ---------- */
-let W,H,dpr,mode='menu',playing=false,lastHand=0;
-let S={},bgs=[],prevL=1,fade=0,pts=[],floats=[],hands=[],mouse=null,prev=[];
+const W=cv.width,H=cv.height;
+let mode='menu',playing=false,lastHand=0;
+let S={},bgs=[],prevL=1,fade=0,pts=[],floats=[],hands=[],mouse=null;
 let startLevel=1,timed=true,tier=0,sfx=true,power=true,paused=false,lastPop=0,loading=false,lastInference=0; const cfg=id=>$('#'+id).value; $('#alpha').oninput=()=>$('#alphaOut').value=cfg('alpha');
 const bk=()=>'mr_best_v3_'+[cfg('style'),cfg('players'),cfg('adaptive'),cfg('interval'),$('#useCustom').checked,$('#custom').value,timed,cfg('duration'),playing?(S.baseTier??tier):tier,startLevel,cfg('focus'),cfg('speed'),power].join('_');
 const best=()=>{try{return +localStorage.getItem(bk())||0}catch(e){return 0}};
 
-function resize(){if(playing||vid.srcObject){hands=[];prev=[];clearHandFilters()}dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);bgs=[]}
-addEventListener('resize',resize);resize();
+$('#opacity').oninput=()=>{$('#opacityValue').textContent=cfg('opacity')+'%'};
+$('#view').onchange=()=>{$('#opacity').disabled=cfg('view')==='hidden'};
+addEventListener('resize',()=>{mouse=null;resetContacts()});
 
 function begin(){
   const custom=parseCustom();if($('#useCustom').checked&&cfg('style')!=='reverse'&&!custom.length){$('#status').textContent='Enter at least one valid custom equation first.';stopCam();$('#end').style.display='none';$('#menu').style.display='flex';return} if(cfg('players')==='2'&&mode!=='cam'){$('#status').textContent='Two-player mode requires the camera.';return}
   
   S={level:startLevel,score:0,streak:0,solved:0,right:0,wrong:0,missed:[],bubbles:[],items:[],wait:0,time:+cfg('duration'),events:[],started:performance.now(),qTime:0,skipped:0,freeze:0,star:0,fog:0,fast:0,sw:0,itemT:6,sec:-1,fx:''};
   S.baseTier=tier;S.style=cfg('style');S.custom=custom;S.active=0;S.rushLeft=+cfg('interval');S.rushSpawn=0;S.target=null;S.recent=[];S.players=[{score:0,right:0,wrong:0},{score:0,right:0,wrong:0}];S.motion={};S.motionPrev={};S.memoryUntil=0;S.bestStreak=0;$('#menu').style.display='none';$('#end').style.display='none';$('#menuBtn').style.display='block';
-  paused=false;clearHandFilters();$('#hint').textContent='Raise your hand so the camera can see it';lastPop=performance.now();hands=[];prev=[];mouse=null;$('#pauseBtn').hidden=false;$('#pauseBtn').textContent='Pause';playing=true;prevL=S.level;fade=0;
+  paused=false;clearHandFilters();$('#hint').textContent='Raise your hand so the camera can see it';lastPop=performance.now();hands=[];mouse=null;$('#pauseBtn').hidden=false;$('#pauseBtn').textContent='Pause';playing=true;prevL=S.level;fade=0;
   pts=[];floats=[];$('#fx').textContent='';$('#q').textContent='';hud();
   $('#menuBtn').textContent='Cancel';$('#pauseBtn').hidden=true;
   countdownUntil=mode==='cam'?Infinity:performance.now()+3000;
@@ -430,7 +460,7 @@ const sdk=import('./vendor/oss/vision/index.js').then(module=>{
 // Render a short-lived guide separately from the live collision list.
 const recentCircles=new Map();
 const FRESH_MS=250,HOLD_MS=500,FADE_MS=250;
-function clearHandFilters(){recentCircles.clear();if(usingHands())vision?.reset();stable=false}
+function clearHandFilters(){resetContacts();recentCircles.clear();if(usingHands())vision?.reset();stable=false}
 function updateCircles(points,at,now,hints){
  for(const item of recentCircles.values())item.lost??=Math.min(now,item.at+FRESH_MS);
  for(const p of points){
@@ -462,6 +492,7 @@ function drawLost(now,context,draw){
  }
 }
 function stopCam(){
+ resetContacts();
  recentCircles.clear();$('#lighting').textContent='';
  vision?.stop();vision=null;stable=false;hands=[];lastHand=0;
  previewing=false;preview.hidden=true;vid.style.display='none';
@@ -475,6 +506,9 @@ function cameraError(e){
 }
 function receiveFrame(frame,stats){
  if(!vision||(!previewing&&(!playing||paused)))return;
+ // A dropped hand must break its own path even if the other hand stays visible.
+ if(previousSample)previousSample.points=previousSample.points.filter(p=>
+  frame.hands.some(h=>h.player===p.player&&h.side===p.side));
  lastInference=frame.at;
  const r=(usingHands()?Math.max(16,Math.min(30,W*.025)):18*Math.min(W/960,H/540))*circleSize;
  hands=frame.hands.map(p=>({x:p.x*W,y:p.y*H,side:p.side,player:p.player,offset:p.offset,r,palm:1}));
@@ -516,8 +550,6 @@ async function startCam(test=false){
    if(!$('#calibration').open){stopCam();return}
    preview.height=Math.round(preview.width*H/W);preview.scrollIntoView({block:'nearest'});return;
   }
-  vid.classList.toggle('background',cfg('view')==='background');
-  vid.style.display=cfg('view')==='hidden'?'none':'block';
   mode='cam';begin();
  }catch(e){cameraError(e)}
  finally{loading=false;settings?.disable(false);controls.forEach(el=>el.disabled=false)}
@@ -542,9 +574,72 @@ function showPreview(input,now){
  if(usingHands())drawLost(displayedAt,g,circle);
  if(displayedAt-lastHand<(usingHands()?FRESH_MS:300))hands.forEach(circle);
 }
-cv.addEventListener('pointermove',e=>{if(mode==='mouse')mouse={x:e.clientX,y:e.clientY}});
-cv.addEventListener('pointerdown',e=>{if(mode==='mouse')mouse={x:e.clientX,y:e.clientY}});
-cv.addEventListener('pointerleave',()=>mouse=null);cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')mouse=null});cv.addEventListener('pointercancel',()=>mouse=null);
+function movePointer(e){
+ if(mode!=='mouse'||!playing||paused)return;
+ const box=cv.getBoundingClientRect();
+ const x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height;
+ mouse=x>=0&&x<=W&&y>=0&&y<=H?{x,y,r:14}:null;
+ if(!mouse)resetContacts();
+}
+cv.addEventListener('pointermove',movePointer);
+cv.addEventListener('pointerdown',movePointer);
+for(const event of ['pointercancel','pointerleave','pointerup']){
+ cv.addEventListener(event,e=>{
+  if(mode!=='mouse'||(event==='pointerup'&&e.pointerType==='mouse'))return;
+  mouse=null;resetContacts();
+ });
+}
+
+// Compare the hand and target in relative coordinates, allowing both to move.
+// Only new samples can sweep a path. The last visible point still supports a held reach.
+let previousSample=null;
+function resetContacts(){previousSample=null}
+function beginContacts(points,time){
+ const previous=previousSample;
+ const fresh=!previous||previous.time!==time;
+ const dt=previous?time-previous.time:0;
+ const current={time,points,targets:new Map()};
+ if(fresh)previousSample=current;
+ function contact(target,split=false){
+  if(fresh)current.targets.set(target,{x:target.x,y:target.y});
+  const oldTarget=fresh&&dt>0&&dt<=180?previous.targets.get(target):null;
+  let best=null;
+  for(const p of points){
+   if(split&&p.player!==Number(target.x>=W/2))continue;
+   const radius=target.r+(p.r||14);
+   const x=p.x-target.x,y=p.y-target.y;
+   let fraction=x*x+y*y<=radius*radius?1:Infinity;
+   const q=oldTarget&&previous.points.find(h=>h.side===p.side&&h.player===p.player);
+   if(q&&Math.hypot(p.x-q.x,p.y-q.y)<=Math.min(W*.32,Math.max(95,dt*3.5))){
+    const x0=q.x-oldTarget.x,y0=q.y-oldTarget.y;
+    const dx=x-x0,dy=y-y0,a=dx*dx+dy*dy,b=x0*dx+y0*dy,c=x0*x0+y0*y0-radius*radius;
+    const disc=b*b-a*c;
+    if(c>0&&a>0&&disc>=0){
+     const entry=(-b-Math.sqrt(disc))/a;
+     if(entry>=0&&entry<=1)fraction=entry;
+    }
+   }
+   if(fraction<(best?.fraction??Infinity))best={p,fraction};
+  }
+  return best;
+ }
+ return contact;
+}
+function cameraCoversField(){
+ return playing&&mode==='cam'&&vid.readyState>=2&&cfg('view')==='background'&&cfg('opacity')==='100';
+}
+function drawCamera(){
+ if(!playing||mode!=='cam'||vid.readyState<2||cfg('view')==='hidden')return;
+ const opacity=+cfg('opacity')/100;
+ if(!opacity)return;
+ const corner=cfg('view')==='corner';
+ const w=corner?160:W,h=corner?90:H;
+ ctx.save();ctx.globalAlpha=opacity;
+ ctx.translate(corner?W-12:W,corner?H-h-12:0);ctx.scale(-1,1);
+ ctx.drawImage(vid,0,0,w,h);
+ ctx.fillStyle='rgba(9,17,30,.18)';ctx.fillRect(0,0,w,h);
+ ctx.restore();
+}
 
 /* ---------- Rendering ---------- */
 function bg(L){
@@ -585,9 +680,11 @@ function frame(now){
   }
   if(previewing&&vid.readyState>=2&&now-lastPreview>=32){lastPreview=now;showPreview(vid,now)}
   ctx.save();
-  if(S.shake>0){S.shake-=dt;ctx.translate((Math.random()-.5)*10,(Math.random()-.5)*10)}
-  ctx.drawImage(bg(playing?S.level:startLevel),0,0,W,H);
+  if(!cameraCoversField())ctx.drawImage(bg(playing?S.level:startLevel),0,0,W,H);
   if(fade>0){ctx.globalAlpha=fade;ctx.drawImage(bg(prevL),0,0,W,H);ctx.globalAlpha=1;fade=Math.max(0,fade-dt*.8)}
+  drawCamera();
+  // Keep targets registered to the video even after a wrong answer.
+  if(S.shake>0){S.shake-=dt;ctx.fillStyle='rgba(180,40,25,.12)';ctx.fillRect(0,0,W,H)}
   const displayedAt=performance.now();
   const P=mode==='cam'?(displayedAt-lastHand<(usingHands()?FRESH_MS:300)?hands:[]):(mouse?[mouse]:[]);
   if(playing&&!paused&&countdownUntil===Infinity){
@@ -612,18 +709,24 @@ function frame(now){
     if(power&&S.wait<=0){if(S.itemT>0)S.itemT-=dt;else if(S.bubbles.length&&S.bubbles.some(b=>b.y>0)){spawnItem();S.itemT=R(7,12)}}
     if(timed&&!fz){S.time-=elapsed;const sec=Math.ceil(Math.max(0,S.time));if(sec!==S.sec){S.sec=sec;hud()}}
     if(fz){ctx.fillStyle='rgba(175,221,229,.14)';ctx.fillRect(0,0,W,H)}
+    const contact=beginContacts(P,mode==='cam'?lastInference:displayedAt);
+    let firstHit=null;
     for(const b of [...S.bubbles]){
        if(!S.bubbles.includes(b))continue;
       if(S.style==='memory'&&S.active<S.memoryUntil)continue;if(S.style==='memory')$('#q').textContent='? = ?';if(!fz||b.y<b.r)b.y+=b.vy*dt*(S.fast>0?1.8:1);b.x=b.bx+(b.vy?Math.sin(S.sw*1.1+b.ph)*b.r*.15:0);
       if(b.vy>0&&b.y+b.r>=H){S.bubbles=S.bubbles.filter(o=>o!==b);
         if(S.style==='reverse'){if(b.ok){S.skipped++;S.streak=0;S.missed.push({t:b.v,a:b.value});S.events.push({question:b.v,answer:S.target,selected:'',result:'missed',seconds:(S.active-b.born).toFixed(2)})}continue} if(b.ok){S.streak=0;S.skipped++;S.events.push({question:S.q.t,answer:S.q.ans,selected:"",result:"missed",seconds:((performance.now()-S.qTime-S.qPaused)/1000).toFixed(2)});S.bubbles=[];miss();hud();S.wait=.35}}
-      else if(now-lastPop>140&&b.y>Math.max(110,H*.16)){const hit=P.find(p=>(cfg('players')!=='2'||(b.x<W/2?0:1)===p.player)&&Math.hypot(p.x-b.x,p.y-b.y)<b.r+(p.r||14));if(hit)pop(b,hit)}
+      else if(b.y>Math.max(110,H*.16)){
+        const hit=contact(b,cfg('players')==='2');
+        if(hit&&now-lastPop>140&&hit.fraction<(firstHit?.fraction??Infinity))firstHit={...hit,b};
+      }
     }
+    if(firstHit&&S.bubbles.includes(firstHit.b))pop(firstHit.b,firstHit.p);
     if(S.style!=='memory'||S.active>=S.memoryUntil)S.bubbles.forEach(b=>drawBubble(b,T));
     for(const it of [...S.items]){
       it.y+=it.vy*dt;
       if(it.y+it.r>=H)S.items=S.items.filter(o=>o!==it);
-      else if(P.some(p=>Math.hypot(p.x-it.x,p.y-it.y)<it.r+(p.r||14)))useItem(it);
+      else if(contact(it))useItem(it);
       else drawItem(it);
     }
     const fx=(S.freeze>0?`❄️ ${Math.ceil(S.freeze)}s  `:'')+(S.star>0?`⭐ 2× ${Math.ceil(S.star)}s  `:'')+(S.fog>0?`🌫️ ${Math.ceil(S.fog)}s  `:'')+(S.fast>0?`⚡ ${Math.ceil(S.fast)}s`:'');
@@ -633,8 +736,6 @@ function frame(now){
   }
   pts=pts.filter(p=>(p.l-=dt)>0);pts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;ctx.globalAlpha=Math.max(0,p.l/.6);ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fill()});ctx.globalAlpha=1;
   floats=floats.filter(f=>(f.l-=dt)>0);floats.forEach(f=>{f.y-=70*dt;ctx.globalAlpha=Math.min(1,f.l*2);ctx.fillStyle=f.col;ctx.font='800 34px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(f.txt,f.x,f.y)});ctx.globalAlpha=1;
-  // Keep wrong-answer screen shake off the tracking overlay.
-  ctx.restore();ctx.save();
   if(playing&&!paused){
     if(mode==='cam'&&usingHands())drawLost(displayedAt,ctx,drawPointer);
     P.forEach(drawPointer);
@@ -661,7 +762,7 @@ $('#menuBtn').onclick=()=>{
   $('#hint').style.display=$('#menuBtn').style.display='none';$('#menu').style.display='flex';
  }else if(playing)endRound();
 };
-let pauseAt=0;function togglePause(){if(!playing)return;paused=!paused;if(countdownUntil){$('#count').hidden=paused;$('#pauseBtn').hidden=!paused}if(paused){pauseAt=performance.now();hands=[];prev=[];clearHandFilters();mouse=null}else{if(countdownUntil)countdownUntil+=performance.now()-pauseAt;else S.qPaused+=performance.now()-pauseAt;lastPop=performance.now()}$('#pauseBtn').textContent=paused?'Resume':'Pause';$('#hint').textContent=paused?'Paused · press Space to resume':'Raise your hand so the camera can see it';$('#hint').style.display=paused?'block':'none'}$('#pauseBtn').onclick=togglePause;addEventListener('keydown',e=>{if(e.code==='Space'&&playing&&!e.repeat){e.preventDefault();togglePause()}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)togglePause()});
+let pauseAt=0;function togglePause(){if(!playing)return;paused=!paused;if(countdownUntil){$('#count').hidden=paused;$('#pauseBtn').hidden=!paused}if(paused){pauseAt=performance.now();hands=[];clearHandFilters();mouse=null}else{if(countdownUntil)countdownUntil+=performance.now()-pauseAt;else S.qPaused+=performance.now()-pauseAt;lastPop=performance.now()}$('#pauseBtn').textContent=paused?'Resume':'Pause';$('#hint').textContent=paused?'Paused · press Space to resume':'Raise your hand so the camera can see it';$('#hint').style.display=paused?'block':'none'}$('#pauseBtn').onclick=togglePause;addEventListener('keydown',e=>{if(e.code==='Space'&&playing&&!e.repeat){e.preventDefault();togglePause()}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)togglePause()});
 $('#export').onclick=()=>{const rows=['question,correct_answer,selected_answer,result,elapsed_question_seconds,player,hand',...S.events.map(e=>[e.question,e.answer,e.selected,e.result,e.seconds,e.player??'',e.hand??''].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(','))];const u=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='mathreact-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 
 function parseCustom(){return $('#custom').value.split(/\n/).map(line=>{const m=line.trim().match(/^([\d\s+×*÷/−-]+)\s*=\s*(\d+)$/);if(!m)return null;const t=m[1].trim(),parts=t.match(/^(\d+)\s*([+×*÷/−-])\s*(\d+)$/);if(!parts)return null;const a=+parts[1],b=+parts[3],op=parts[2],ans=+m[2];const actual=op==='+'?a+b:op==='×'||op==='*'?a*b:op==='÷'||op==='/'?a/b:a-b;return Number.isSafeInteger(actual)&&actual===ans&&ans<=9999?{t,ans}:null}).filter(Boolean)}
@@ -692,7 +793,8 @@ const lessons=[
  ['#duration','Round length','Choose how long a timed round lasts.'],
  ['#trackingMode','Tracking model','Try Pose Full for ReactionTimeCV tracking or Hands for individual hand landmarks.'],
  ['#handChoice','Hand controls','Both hands are enabled by default. You can also choose one hand.'],
- ['#view','Camera view','Show the camera in the corner, as a background, or hide it.'],
+ ['#view','Camera view','Full playfield mirrors the camera behind the bubbles. Corner and Hidden keep the same controls.'],
+ ['#opacity','Camera opacity','Blend the camera with the illustrated background. Zero keeps tracking active.'],
  ['#filter','Tracking filter','One Euro balances stability and responsiveness. EMA and raw tracking are also available.'],
  ['#alpha','Responsiveness','With One Euro or EMA, lower values favor stability. Raw bypasses smoothing and speed limits.'],
  ['#maxHandSpeed','Hand speed limit','Increase this if quick reaches feel restricted.'],

@@ -6,6 +6,14 @@
 
 Open the game on a camera-equipped device, select a game style and settings, and choose camera or mouse/touch play. Stand far enough back to keep your hands visible. Clear your play area.
 
+## Camera and playfield
+
+Full playfield is the default camera view. The mirrored video, cursors, bubbles and power-ups share one 960 × 540 canvas. It scales to fit the window at 16:9, with margins on other screen shapes. Like ReactionTimeCV, the full camera image maps to the playfield, so a 4:3 feed will appear wider. Mouse and touch positions are mapped back to canvas coordinates. Landscape gives a larger play area on phones.
+
+Camera opacity ranges from 0% (illustrations only) to 100% (video with a light contrast overlay). Tracking stays active at 0%. Corner and Hidden views are also available. Calibration preview always shows the camera.
+
+Hit testing checks for overlap and for crossings between consecutive samples from the same hand. It accounts for target movement and ignores paths across tracking gaps, pauses, newly created targets and implausible jumps. A wrong answer now flashes red so the camera and targets stay aligned.
+
 ## Game styles
 
 | Style | Objective |
