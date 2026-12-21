@@ -83,9 +83,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div class="row" id="levels" role="group" aria-label="Starting level"></div>
   <div class="row" id="opts"></div><div class="settings"><label>Math focus<select id="focus"><option value="auto">Level progression</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select></label><label>Round length<select id="duration"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label>Hands<select id="handChoice"><option value="right" selected>Right hand</option><option value="left">Left hand</option><option value="both">Both hands</option></select></label><label>Camera view<select id="view"><option value="corner">Corner</option><option value="background">Background</option><option value="hidden">Hidden</option></select></label><label>Tracking responsiveness <output id="alphaOut">0.75</output><input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.75"></label><label>Tracking filter<select id="filter"><option value="euro" selected>Adaptive · One Euro</option><option value="ema">EMA</option><option value="raw">Raw</option></select></label><label>Max hand speed<select id="maxHandSpeed"><option value="400">400 px/s</option><option value="600">600 px/s</option><option value="1000">1000 px/s</option><option value="0" selected>Unlimited</option></select></label><label>Bubble speed<select id="speed"><option value="0.65">Relaxed</option><option value="1" selected>Normal</option><option value="1.4">Fast</option></select></label></div><details id="calibration">
  <summary>Camera settings &amp; calibration</summary>
- <div class="settings"><label>Tracking mode<select id="trackingMode"><option value="hands">Hands · original</option><option value="pose">Body pose · experimental</option></select></label></div>
+ <div class="settings"><label>Tracking mode<select id="trackingMode"><option value="hands">Hands</option><option value="pose">Body pose · experimental</option></select></label>
+ <label id="anchorField">Cursor anchor<select id="anchor"><option value="9">Middle finger base</option><option value="5">Index finger base</option><option value="palm">Palm · original</option></select></label>
+ <label id="shiftField">Shift toward wrist <output id="shiftValue">30%</output><input id="shift" type="range" min="0" max="70" step="5" value="30"></label></div>
  <div class="settings" id="cameraFields"></div>
- <p>Hands tracks the center of your palm. Body pose also needs your shoulders in view. A dashed circle shows the last reliable position or a wrist estimate. Only solid circles can hit targets. Adaptive low light brightens dim frames for tracking only.</p>
+ <p>In Hands mode, adjust the shift while testing the camera to place the circle closer to your palm. Zero keeps it at the finger base. Body pose also needs your shoulders in view. A dashed circle shows the last reliable position or a wrist estimate. Only solid circles can hit targets. Adaptive low light brightens dim frames for tracking only.</p>
  <button class="alt" id="previewBtn">Test camera</button>
  <canvas hidden id="preview" width="640" height="360"></canvas>
  <p id="readout"></p><p id="lighting"></p><p><a style="color:var(--sand)" href="playground/">Compare body pose settings in CV Playground →</a></p>
@@ -238,6 +240,21 @@ const CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
 // The original hand pipeline deliberately runs separately from experimental pose tracking.
+// Apply a spatial offset in the current frame, so it rotates and scales with the hand.
+function handCenter(points,anchor,shift){
+ const valid=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+ const wrist=points[0];
+ if(anchor==='palm'){
+  const palm=[0,5,9,13,17].map(i=>points[i]);
+  if(!palm.every(valid))return null;
+  return {x:palm.reduce((sum,p)=>sum+p.x,0)/5,y:palm.reduce((sum,p)=>sum+p.y,0)/5};
+ }
+ const base=points[anchor];
+ if(!valid(base))return null;
+ if(!shift)return base;
+ if(!valid(wrist))return null;
+ return {x:base.x+shift*(wrist.x-base.x),y:base.y+shift*(wrist.y-base.y)};
+}
 function handSession(options){
  let hl,stream,lastT=-1,stopped=false,since=0,frames=0,captures=0,lightAt=-Infinity;
  const stats={engine:'Hands',processor:options.processor,cameraFPS:0,fps:0,enhanced:false};
@@ -337,20 +354,20 @@ function track(){
   // Inference receives unmirrored camera pixels; only the displayed cursor is mirrored.
   const side=label==='left'?'left':label==='right'?'right':null;
   if(!side||(choice!=='both'&&choice!==side))continue;
-  const points=[0,5,9,13,17].map(k=>l[k]);
+  const center=handCenter(l,cfg('anchor'),+cfg('shift')/100);
   // A partial hand can guide the display, never a collision.
-  const wrist=points[0];
-  if(points.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))){
+  const wrist=l[0];
+  if(!center){
    if(wrist&&wrist.x>=0&&wrist.x<=1&&wrist.y>=0&&wrist.y<=1){
     const x=(1-wrist.x)*W,y=wrist.y*H;
     hints.set((multi&&x>=W/2?1:0)+':'+side,{x,y});
    }
    continue;
   }
-  const nx=1-points.reduce((a,p)=>a+p.x,0)/points.length,ny=points.reduce((a,p)=>a+p.y,0)/points.length;
+  const nx=1-center.x,ny=center.y;
   if(nx<0||nx>1||ny<0||ny>1)continue;
   const player=multi?(nx<.5?0:1):0,key=player+':'+side,x=nx*W,y=ny*H,score=cat?.score??0;
-  const old=candidates.get(key);if(!old||score>old.score)candidates.set(key,{x,y,player,side,score,offset:{x:x-(1-wrist.x)*W,y:y-wrist.y*H}});
+  const old=candidates.get(key);if(!old||score>old.score)candidates.set(key,{x,y,player,side,score,offset:wrist&&Number.isFinite(wrist.x)&&Number.isFinite(wrist.y)?{x:x-(1-wrist.x)*W,y:y-wrist.y*H}:null});
  }
  const next=[];
  for(const [key,p] of candidates){seen.add(key);const q=stabilizeHand(key,p.x,p.y,now);if(!q)continue;
@@ -372,11 +389,18 @@ function trackingHint(){
  return usingHands()?'Show your '+(cfg('handChoice')==='both'?'hands':cfg('handChoice')+' hand')+' to the camera':'Hold still with shoulders and selected hands in view';
 }
 function updateControls(){
+ $('#anchorField').style.display=usingHands()?'':'none';
+ $('#shiftField').style.display=usingHands()&&cfg('anchor')!=='palm'?'':'none';
  for(const name of ['model','point','engine']){
   const el=document.querySelector('#cameraFields [name="'+name+'"]');
   if(el)el.parentElement.style.display=usingHands()?'none':'';
  }
 }
+$('#anchor').onchange=()=>{
+ updateControls();
+ if(previewing){hands=[];clearHandFilters()}
+};
+$('#shift').oninput=()=>{$('#shiftValue').textContent=cfg('shift')+'%'};
 $('#trackingMode').onchange=()=>{updateControls();restartPreview()};
 function preferredProcessor(){
  // Avoid software WebGL on machines where it can stall live inference.
@@ -464,7 +488,7 @@ let circleSize=1,desiredHeight=360;
 async function startCam(test=false){
  if(loading)return;
  loading=true;
- const st=$('#status'),controls=['camBtn','mouseBtn','again','previewBtn','players','trackingMode','handChoice','filter','alpha','maxHandSpeed','toMenu'].map(id=>$('#'+id));
+ const st=$('#status'),controls=['camBtn','mouseBtn','again','previewBtn','players','trackingMode','anchor','shift','handChoice','filter','alpha','maxHandSpeed','toMenu'].map(id=>$('#'+id));
  controls.forEach(el=>el.disabled=true);
  try{
   const lib=await sdk;if(!lib)throw Error('Vision module failed to load. Reload this page.');
