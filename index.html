@@ -86,14 +86,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div class="row"><button class="alt" id="tourBtn">Quick walkthrough</button><button class="alt" id="historyBtn">Progress dashboard</button><a id="compareLink" href="playground/compare.html">Compare models on one clip ↗</a></div><div class="settings"><label>Game style<select id="style"><option value="classic">Falling answers</option><option value="reverse">Equation Rush</option><option value="target">Stationary targets</option><option value="memory">Memory Math</option></select></label><label>Target changes every<select id="interval"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label><label>Adaptive difficulty<select id="adaptive"><option value="off">Off</option><option value="on">On</option></select></label><label>Players<select id="players"><option value="1">Solo</option><option value="2">Two players · split screen</option></select></label></div><details id="teacher"><summary>Teacher mode · custom questions</summary><p>One equation and answer per line, separated by =. Example: 7 × 8 = 56. Use only arithmetic and numbers. Custom questions apply to falling, stationary and memory modes.</p><textarea id="custom" rows="4" placeholder="7 × 8 = 56&#10;12 + 9 = 21"></textarea><label><input type="checkbox" id="useCustom"> Use custom questions</label></details><div class="row" id="modes" role="group" aria-label="Game mode"></div>
   <div class="row" id="tiers" role="group" aria-label="Difficulty"></div>
   <div class="row" id="levels" role="group" aria-label="Starting level"></div>
-  <p id="modelHint" hidden>MoveNet tracks one player using the wrists. Choose a MediaPipe model for two players.</p><div class="row" id="opts"></div><div class="settings"><label>Math focus<select id="focus"><option value="auto">Level progression</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select></label><label>Round length<select id="duration"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label>Tracking model<select id="trackingMode"><option value="full" selected>Pose Full · ReactionTimeCV</option><option value="hands">Hands</option><option value="lightning">MoveNet Lightning</option><option value="thunder">MoveNet Thunder</option><option value="lite">Pose Lite</option><option value="heavy">Pose Heavy</option></select></label><label>Hands<select id="handChoice"><option value="right">Right hand</option><option value="left">Left hand</option><option value="both" selected>Both hands</option></select></label><label>Camera view<select id="view"><option value="background" selected>Full playfield</option><option value="corner">Corner</option><option value="hidden">Hidden</option></select></label><label>Camera opacity <output id="opacityValue">30%</output><input id="opacity" type="range" min="0" max="100" value="30" step="1"></label><label>Tracking responsiveness <output id="alphaOut">0.75</output><input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.75"></label><label>Tracking filter<select id="filter"><option value="euro">Adaptive · One Euro</option><option value="ema">EMA</option><option value="raw" selected>Raw</option></select></label><label>Max hand speed<select id="maxHandSpeed"><option value="400">400 px/s</option><option value="600">600 px/s</option><option value="1000">1000 px/s</option><option value="0" selected>Unlimited</option></select></label><label>Bubble speed<select id="speed"><option value="0.65">Relaxed</option><option value="1" selected>Normal</option><option value="1.4">Fast</option></select></label></div><details id="calibration">
+  <p id="modelHint" hidden>MoveNet tracks one player using the wrists. Choose a MediaPipe model for two players.</p><div class="row" id="opts"></div><div class="settings"><label>Math focus<select id="focus"><option value="auto">Level progression</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select></label><label>Round length<select id="duration"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label>Tracking model<select id="trackingMode"><option value="full">Pose Full · ReactionTimeCV</option><option value="hands">Hands</option><option value="lightning">MoveNet Lightning</option><option value="thunder">MoveNet Thunder</option><option value="lite" selected>Pose Lite</option><option value="heavy">Pose Heavy</option></select></label><label>Hands<select id="handChoice"><option value="right">Right hand</option><option value="left">Left hand</option><option value="both" selected>Both hands</option></select></label><label>Camera view<select id="view"><option value="background" selected>Full playfield</option><option value="corner">Corner</option><option value="hidden">Hidden</option></select></label><label>Camera opacity <output id="opacityValue">30%</output><input id="opacity" type="range" min="0" max="100" value="30" step="1"></label><label>Tracking responsiveness <output id="alphaOut">0.75</output><input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.75"></label><label>Tracking filter<select id="filter"><option value="euro">Adaptive · One Euro</option><option value="ema">EMA</option><option value="raw" selected>Raw</option></select></label><label>Max hand speed<select id="maxHandSpeed"><option value="400">400 px/s</option><option value="600">600 px/s</option><option value="1000">1000 px/s</option><option value="0" selected>Unlimited</option></select></label><label>Bubble speed<select id="speed"><option value="0.65">Relaxed</option><option value="1" selected>Normal</option><option value="1.4">Fast</option></select></label></div><details id="calibration">
  <summary>Camera settings &amp; calibration</summary>
  <div class="settings">
  <label id="anchorField">Cursor anchor<select id="anchor"><option value="9">Middle finger base</option><option value="5">Index finger base</option><option value="palm">Palm · original</option></select></label>
  <label id="shiftField">Shift toward wrist <output id="shiftValue">30%</output><input id="shift" type="range" min="0" max="70" step="5" value="30"></label></div>
  <div class="settings" id="cameraFields"></div>
- <p>Pose Full uses ReactionTimeCV’s raw finger center by default. Keep your shoulders and hands in view. In Hands mode, adjust the shift to move the circle toward your palm. A dashed circle indicates lost tracking. Only solid circles can hit targets. Adaptive low light brightens dim frames for tracking only.</p>
- <button class="alt" id="previewBtn">Test camera</button>
+ <p>Pose Lite is the initial 360p performance baseline; Full remains available for comparison. Both use ReactionTimeCV’s raw finger center by default. Keep your shoulders and hands in view. In Hands mode, adjust the shift to move the circle toward your palm. A dashed circle indicates lost tracking. Only solid circles can hit targets. Adaptive low light brightens dim frames for tracking only.</p>
+ <button class="alt" id="previewBtn">Test camera</button> <button class="alt" id="perfExport" disabled>Export performance JSON</button>
  <canvas hidden id="preview" width="640" height="360"></canvas>
  <p id="readout"></p><p id="lighting"></p><p><a style="color:var(--sand)" href="playground/">Test live tracking in CV Playground →</a></p>
 </details>
@@ -105,7 +105,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div id="status" role="status"></div>
 </section>
 
-<section id="end" style="display:none"><h1>Round <b>over</b></h1><div class="res" id="endStats"></div><p id="review"></p><div class="row"><button class="alt" id="export">Export results CSV</button></div>
+<section id="end" style="display:none"><h1>Round <b>over</b></h1><div class="res" id="endStats"></div><p id="review"></p><div class="row"><button class="alt" id="export">Export results CSV</button><button class="alt" id="perfEndExport" disabled>Export performance JSON</button></div>
   <div class="row"><button class="go" id="again">Play again</button><button class="alt" id="toMenu">Change settings</button></div><section id="endProgress" aria-label="Progress dashboard"></section></section>
 <div id="spotTour" hidden><div id="spotHole"></div><section id="spotCard" role="dialog" aria-modal="true" aria-labelledby="spotTitle" aria-describedby="spotText"><div id="spotCount"></div><h2 id="spotTitle"></h2><p id="spotText"></p><div class="row"><button class="alt" id="spotBack">Back</button><button class="go" id="spotNext">Next</button><button id="spotSkip">Skip</button></div></section></div><dialog id="panel"><h2 id="panelTitle"></h2><div id="panelBody"></div><div class="row"><button class="go" id="panelNext" hidden>Next</button><button class="alt" id="panelClose">Close</button></div></dialog><script>
 const $=s=>document.querySelector(s), cv=$('#c'), ctx=cv.getContext('2d'), vid=$('#v');
@@ -259,8 +259,6 @@ function endRound(){
   $('#review').append(document.createTextNode(' · Best streak '+S.bestStreak+' · '+motionSummary()+(cfg('players')==='2'?` · P1 ${S.players[0].score} / P2 ${S.players[1].score}`:'')));$('#end').style.display='flex';$('#end').scrollTop=0;renderProgress($('#endProgress'),true);[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.25,'triangle'),i*120));
 }
 
-const CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-const MODEL='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
 // The original hand pipeline deliberately runs separately from experimental pose tracking.
 // Apply a spatial offset in the current frame, so it rotates and scales with the hand.
@@ -278,57 +276,10 @@ function handCenter(points,anchor,shift){
  if(!valid(wrist))return null;
  return {x:base.x+shift*(wrist.x-base.x),y:base.y+shift*(wrist.y-base.y)};
 }
-function handSession(options){
- let hl,stream,lastT=-1,stopped=false,since=0,frames=0,captures=0,lightAt=-Infinity;
- const stats={engine:'Hands',processor:options.processor,cameraFPS:0,fps:0,enhanced:false};
- const meter=document.createElement('canvas'),boost=document.createElement('canvas');
- meter.width=64;meter.height=36;
- const ctx=meter.getContext('2d',{willReadFrequently:true}),adjust=boost.getContext('2d',{willReadFrequently:true});
- const gamma=Uint8Array.from({length:256},(_,i)=>Math.round(255*(i/255)**.65));
- async function start(){
-  const {HandLandmarker,FilesetResolver}=await import(CDN+'/vision_bundle.mjs');
-  const fs=await FilesetResolver.forVisionTasks(CDN+'/wasm');
-  if(stopped)return;
-  const numHands=cfg('players')==='2'&&cfg('handChoice')==='both'?4:2;
-  const create=delegate=>HandLandmarker.createFromOptions(fs,{
-   baseOptions:{modelAssetPath:MODEL,delegate},runningMode:'VIDEO',numHands,
-   minHandDetectionConfidence:options.confidence,minHandPresenceConfidence:options.confidence,minTrackingConfidence:options.confidence
-  });
-  try{hl=await create(stats.processor)}
-  catch(e){if(stats.processor==='CPU')throw e;stats.processor='CPU';hl=await create('CPU')}
-  if(stopped){hl.close();return}
-  const width=desiredHeight===480?640:Math.round(desiredHeight*16/9);
-  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{
-   width:{ideal:width},height:{ideal:desiredHeight},frameRate:{ideal:options.fps},
-   ...(options.device?{deviceId:{exact:options.device}}:{facingMode:'user'})
-  }});
-  if(stopped){stream.getTracks().forEach(t=>t.stop());return}
-  stream.getVideoTracks()[0].onended=()=>{if(!stopped)cameraError(Error('Camera disconnected'))};
-  vid.srcObject=stream;await vid.play();since=performance.now();
- }
- function stop(){
-  stopped=true;stream?.getTracks().forEach(t=>t.stop());
-  if(vid.srcObject===stream)vid.srcObject=null;
-  hl?.close();handFilters.clear();
- }
- function input(now){
-  if(now-lightAt>=500){
-   lightAt=now;ctx.drawImage(vid,0,0,64,36);
-   const pixels=ctx.getImageData(0,0,64,36).data;
-   let sum=0;
-   for(let i=0;i<pixels.length;i+=4)sum+=.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2];
-   stats.luma=Math.round(sum/(64*36));
-   stats.enhanced=options.light==='on'||(options.light==='auto'&&stats.luma<(stats.enhanced?100:75));
-  }
-  if(!stats.enhanced)return vid;
-  const w=vid.videoWidth,h=vid.videoHeight;
-  if(boost.width!==w||boost.height!==h){boost.width=w;boost.height=h}
-  adjust.drawImage(vid,0,0);
-  const image=adjust.getImageData(0,0,w,h),d=image.data;
-  for(let i=0;i<d.length;i+=4){d[i]=gamma[d[i]];d[i+1]=gamma[d[i+1]];d[i+2]=gamma[d[i+2]]}
-  adjust.putImageData(image,0,0);return boost;
- }
-// Adaptive per-hand tracking. Coordinates use a 640-wide reference space
+function handSession(options,lib){
+ // Share the pose scheduler and worker transport, but preserve the game's
+ // full 21-landmark hand geometry, handedness, and hand-specific filter.
+ // Adaptive per-hand tracking. Coordinates use a 640-wide reference space
 // so the speed limit behaves consistently across screen sizes.
 const handFilters=new Map();
 
@@ -358,18 +309,11 @@ function stabilizeHand(key,x,y,now){
  return {x:f.x/scale,y:f.y/scale};
 }
 
-function track(){
- const now=performance.now();
- if(!hl||vid.readyState<2||vid.currentTime===lastT)return;
- lastT=vid.currentTime;captures++;
- if(options.limit&&now-lastInference<1000/options.limit-3)return;
- const image=input(now),t=performance.now(),result=hl.detectForVideo(image,now);
- stats.inference=Math.round(performance.now()-t);frames++;
- if(now-since>=1000){
-  stats.cameraFPS=Math.round(captures*1000/(now-since));stats.fps=Math.round(frames*1000/(now-since));
-  frames=captures=0;since=now;
- }
- const ls=result.landmarks||[],categories=result.handedness||result.handednesses||[];
+function track(frame,stats){
+ if(!frame.rawHands){handFilters.clear();receiveFrame(frame,stats);return}
+ if(!previewing&&(!playing||paused))return;
+ const now=frame.at;
+ const ls=frame.rawHands,categories=frame.handedness||[];
 
  const hints=new Map(),candidates=new Map(),seen=new Set(),multi=cfg('players')==='2',choice=cfg('handChoice');
  for(let i=0;i<ls.length;i++){
@@ -401,7 +345,8 @@ function track(){
 
  receiveFrame({at:now,hints,ready:!multi||new Set(next.map(p=>p.player)).size===2,hands:next},stats);
 }
- return {start,stop,track,stats,reset(){handFilters.clear()}};
+ const session=lib.createVision(vid,{...options,rawHands:true,players:+cfg('players'),numHands:cfg('players')==='2'&&cfg('handChoice')==='both'?4:2,resolution:options.resolution||480},track,cameraError);
+ return {...session,reset(){handFilters.clear();session.reset()},stop(){handFilters.clear();session.stop()}};
 }
 
 /* ---------- Camera calibration ---------- */
@@ -422,7 +367,7 @@ function updateControls(){
  $('#shiftField').style.display=usingHands()&&cfg('anchor')!=='palm'?'':'none';
  for(const name of ['point','engine','confidence']){
   const el=document.querySelector('#cameraFields [name="'+name+'"]');
-  if(el)el.parentElement.style.display=(name==='confidence'?single:usingHands()||(name==='point'&&single))?'none':'';
+  if(el)el.parentElement.style.display=(name==='confidence'?single:name==='point'&&(usingHands()||single))?'none':'';
  }
 }
 $('#anchor').onchange=()=>{
@@ -450,7 +395,7 @@ function preferredProcessor(){
 }
 const sdk=import('./vendor/oss/vision/index.js').then(module=>{
  settings=module.mountSettings($('#cameraFields'),{
-  values:{point:'centroid',light:'off',processor:preferredProcessor(),limit:0},
+  values:{point:'centroid',light:'off',processor:preferredProcessor(),limit:30},
   keys:['device','processor','engine','resolution','fps','limit','light','confidence','point','radius'],
   change:restartPreview
  });
@@ -509,6 +454,7 @@ function receiveFrame(frame,stats){
  if(previousSample)previousSample.points=previousSample.points.filter(p=>
   frame.hands.some(h=>h.player===p.player&&h.side===p.side));
  lastInference=frame.at;
+ perfRecord({kind:'cursor',at:frame.at,ready:frame.ready,points:frame.hands.map(p=>({x:p.x,y:p.y,side:p.side,player:p.player})),gameWidth:W,gameHeight:H});
  const r=Math.max(16,Math.min(30,W*.025))*circleSize;
  hands=frame.hands.map(p=>({x:p.x*W,y:p.y*H,side:p.side,player:p.player,offset:p.offset,r,palm:1}));
  updateCircles(hands,frame.at,performance.now(),frame.hints);
@@ -519,12 +465,43 @@ function receiveFrame(frame,stats){
   const status=stable?hands.length+' active hand(s)':trackingHint();
   const requested=desiredHeight;
   const size=vid.videoWidth+' × '+vid.videoHeight;
-  $('#readout').textContent=$('#trackingMode').selectedOptions[0].textContent+' · '+status+' · Requested '+requested+'p · Receiving '+size+' · Camera '+stats.cameraFPS+' FPS · Tracking '+stats.fps+' FPS · '+stats.inference+' ms · '+stats.engine+' / '+stats.processor;
+  $('#readout').textContent=$('#trackingMode').selectedOptions[0].textContent+' · '+status+' · Requested '+requested+'p · Receiving '+size+' · Camera '+stats.cameraFPS+' FPS · Tracking '+stats.fps+' FPS · '+stats.inference+' ms inference · '+(stats.age??0)+' ms result age · '+stats.engine+' / '+stats.processor+(stats.fallback?' · fallback: '+stats.fallback:'');
   const light=stats.luma<75?'Dim':stats.luma<100?'Moderate':'Bright';
   $('#lighting').textContent='Image brightness '+stats.luma+'/255 · '+light+' · Low-light boost '+(stats.enhanced?'active':'inactive')+(stats.luma<75?' · Try facing a light source.':'');
 
  }
 }
+// Local, bounded research trace. No camera images, device IDs or video are exported.
+let perf=null,renderWindow=[],cameraDrawWindow=[],renderSince=0;
+const perfCap=20000;
+function perfRecord(event){
+ if(!perf)return;
+ if(perf.events.length<perfCap)perf.events.push({...event,phase:previewing?'preview':playing?(paused?'paused':countdownUntil?'countdown':'game'):'menu'});
+ else perf.truncated=true;
+}
+function perfStart(options,version){
+ const {device,onTelemetry,...requested}=options;
+ perf={schema:'mathreact-perf-v1',date:new Date().toISOString(),runtimeVersion:version,requested:{...requested,requestedHeight:desiredHeight,players:+cfg('players'),filter:cfg('filter'),hand:cfg('handChoice'),anchor:cfg('anchor'),shift:+cfg('shift'),response:+cfg('alpha'),maxHandSpeed:+cfg('maxHandSpeed')},environment:{userAgent:navigator.userAgent,logicalCores:navigator.hardwareConcurrency,deviceMemoryGB:navigator.deviceMemory,dpr:devicePixelRatio},events:[],render:[],truncated:false};
+ renderWindow=[];cameraDrawWindow=[];renderSince=performance.now();
+ for(const id of ['perfExport','perfEndExport'])$('#'+id).disabled=false;
+}
+function perfRender(now,elapsed){
+ if(!perf||!vision)return;
+ renderWindow.push(elapsed*1000);
+ if(now-renderSince<1000)return;
+ const stats=vision.stats,sorted=renderWindow.slice().sort((a,b)=>a-b);
+ if(perf.render.length<3600)perf.render.push({at:now,phase:previewing?'preview':playing?(paused?'paused':countdownUntil?'countdown':'game'):'menu',renderFPS:renderWindow.length*1000/(now-renderSince),renderGapP95Ms:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)],cameraDrawMeanMs:cameraDrawWindow.length?cameraDrawWindow.reduce((a,b)=>a+b,0)/cameraDrawWindow.length:null,view:cfg('view'),opacity:+cfg('opacity'),cameraWidth:vid.videoWidth,cameraHeight:vid.videoHeight,cameraFPS:stats.cameraFPS,trackingFPS:stats.fps,engine:stats.engine,processor:stats.processor,fallback:stats.fallback,luma:stats.luma,enhanced:stats.enhanced});
+ else perf.truncated=true;
+ const cam=stats.cameraSettings||{};
+ perf.camera={label:stats.camera,width:cam.width,height:cam.height,frameRate:cam.frameRate};
+ renderWindow=[];cameraDrawWindow=[];renderSince=now;
+}
+function perfDownload(){
+ if(!perf)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(perf,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='mathreact-performance-'+perf.date.replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('#perfExport').onclick=$('#perfEndExport').onclick=perfDownload;
 let circleSize=1,desiredHeight=360;
 async function startCam(test=false){
  if(loading)return;
@@ -538,9 +515,10 @@ async function startCam(test=false){
    st.textContent='Opening camera and loading '+$('#trackingMode').selectedOptions[0].textContent+'…';
    const options={...settings.read(),model:cfg('trackingMode')};circleSize=options.radius;desiredHeight=options.resolution||(usingHands()?480:options.model==='lite'?360:540);
    if(moveNetMode())options.point='wrist';
+   perfStart(options,lib.version);options.onTelemetry=perfRecord;
    const match=!usingHands()&&cfg('players')==='1'&&cfg('filter')==='raw'&&options.point==='centroid';
    const tracker=match?(await import('./reaction-tracker.js')).createReactionTracker():undefined;
-   vision=usingHands()?handSession(options):lib.createVision(vid,{...options,players:+cfg('players'),hand:cfg('handChoice'),
+   vision=usingHands()?handSession(options,lib):lib.createVision(vid,{...options,players:+cfg('players'),hand:cfg('handChoice'),
     response:+cfg('alpha'),filter:cfg('filter'),maxSpeed:+cfg('maxHandSpeed'),aspect:W/H},receiveFrame,cameraError,tracker);
    await vision.start();settings.cameras().catch(()=>{});
   }
@@ -671,15 +649,14 @@ function drawPointer(p){
 let last=performance.now(),T=0,lastPreview=0;
 function frame(now){
   const elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.05,elapsed);last=now;T+=dt;
+  perfRender(now,elapsed);
 
-  if(vision?.track&&(previewing||(playing&&!paused))){
-    try{vision.track()}catch(e){cameraError(e)}
-  }
   if(previewing&&vid.readyState>=2&&now-lastPreview>=32){lastPreview=now;showPreview(vid,now)}
   ctx.save();
   if(!cameraCoversField())ctx.drawImage(bg(playing?S.level:startLevel),0,0,W,H);
   if(fade>0){ctx.globalAlpha=fade;ctx.drawImage(bg(prevL),0,0,W,H);ctx.globalAlpha=1;fade=Math.max(0,fade-dt*.8)}
-  drawCamera();
+  const cameraDrawStart=performance.now();drawCamera();
+  if(perf&&vision)cameraDrawWindow.push(performance.now()-cameraDrawStart);
   // Keep targets registered to the video even after a wrong answer.
   if(S.shake>0){S.shake-=dt;ctx.fillStyle='rgba(180,40,25,.12)';ctx.fillRect(0,0,W,H)}
   const displayedAt=performance.now();
@@ -718,7 +695,10 @@ function frame(now){
         if(hit&&now-lastPop>140&&hit.fraction<(firstHit?.fraction??Infinity))firstHit={...hit,b};
       }
     }
-    if(firstHit&&S.bubbles.includes(firstHit.b))pop(firstHit.b,firstHit.p);
+    if(firstHit&&S.bubbles.includes(firstHit.b)){
+      if(mode==='cam')perfRecord({kind:'contact',at:performance.now(),sourceAt:lastInference,target:{x:firstHit.b.x,y:firstHit.b.y,r:firstHit.b.r},cursor:{x:firstHit.p.x,y:firstHit.p.y,player:firstHit.p.player,side:firstHit.p.side},correct:firstHit.b.ok});
+      pop(firstHit.b,firstHit.p);
+    }
     if(S.style!=='memory'||S.active>=S.memoryUntil)S.bubbles.forEach(b=>drawBubble(b,T));
     for(const it of [...S.items]){
       it.y+=it.vy*dt;
@@ -788,7 +768,7 @@ const lessons=[
  ['#opts','Game extras','Turn sound effects and power-ups on or off.'],
  ['#focus','Math focus','Practice a specific operation or follow the level progression.'],
  ['#duration','Round length','Choose how long a timed round lasts.'],
- ['#trackingMode','Tracking model','Try Pose Full for ReactionTimeCV tracking or Hands for individual hand landmarks.'],
+ ['#trackingMode','Tracking model','Start with Pose Lite, or compare Full and dedicated Hands.'],
  ['#handChoice','Hand controls','Both hands are enabled by default. You can also choose one hand.'],
  ['#view','Camera view','Full playfield mirrors the camera behind the bubbles. Corner and Hidden keep the same controls.'],
  ['#opacity','Camera opacity','Blend the camera with the illustrated background. Zero keeps tracking active.'],

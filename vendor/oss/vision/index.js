@@ -1,7 +1,7 @@
 import {detector,isMoveNet} from './model.js';
 import {createTracker} from './tracking.js';
 export {createTracker,summarize} from './tracking.js';
-export {modelNames,isMoveNet,detector} from './model.js';
+export {modelNames,isMoveNet,detector,version} from './model.js';
 export {mountSettings} from './settings.js';
 
 export const defaults={model:'lite',processor:'GPU',engine:'auto',resolution:0,
@@ -9,7 +9,7 @@ export const defaults={model:'lite',processor:'GPU',engine:'auto',resolution:0,
 
 export function constraints(opts){
   const h=+opts.resolution||(opts.model==='lite'?360:540);
-  return {audio:false,video:{width:{ideal:Math.round(h*16/9)},height:{ideal:h},
+  return {audio:false,video:{width:{ideal:opts.rawHands&&h===480?640:Math.round(h*16/9)},height:{ideal:h},
     frameRate:{ideal:+opts.fps},...(opts.device?{deviceId:{exact:opts.device}}:{facingMode:'user'})}};
 }
 export function workerEngine(){
@@ -19,20 +19,22 @@ export function workerEngine(){
     closed=true;worker.terminate();pending?.reject(Error('Worker stopped'));
   }
   function send(data,transfer=[],timeout=3000){
-    if(closed)return Promise.reject(Error('Worker closed'));
+    if(closed||pending)return Promise.reject(Error(closed?'Worker closed':'Worker busy'));
     return new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(Error('Vision worker timed out')),timeout);
       pending={resolve,reject,timer};
-      worker.postMessage(data,transfer);
-    }).finally(()=>{clearTimeout(pending.timer);pending=null});
+      try{worker.postMessage(data,transfer)}catch(e){reject(e)}
+    }).finally(()=>{clearTimeout(pending?.timer);pending=null});
   }
   worker.onerror=e=>pending?.reject(Error(e.message||'Worker failed'));
   worker.onmessage=({data})=>data.error?pending?.reject(Error(data.error)):pending?.resolve(data);
-  return {close,init:options=>send({options},[],20000),
+  return {close,init:({onTelemetry,...options})=>send({options},[],20000),
     async detect(input,at,boost){
-      const bitmap=await createImageBitmap(input);
+      const t=performance.now(),bitmap=await createImageBitmap(input),bitmapMs=performance.now()-t;
       if(closed){bitmap.close();throw Error('Worker stopped')}
-      return send({bitmap,at,boost},[bitmap],first?15000:3000).finally(()=>{first=false});
+      const sent=performance.now();
+      try{const result=await send({bitmap,at,boost},[bitmap],first?15000:3000);return {...result,bitmapMs,rpcMs:performance.now()-sent}}
+      finally{first=false;bitmap.close()}
     }};
 }
 
@@ -43,6 +45,7 @@ export function createVision(video,options={},onFrame=()=>{},onError=console.err
   let stream,model,closed=false,started=false,busy=false,callback,watchdog,lastVideo=-1;
   let submitted=-Infinity,sampled=-Infinity,enhanced=false,epoch=0;
   let since=0,captured=0,processed=0;
+  const report=event=>opts.onTelemetry?.(event);
   const stats={engine:'starting',processor:'',cameraFPS:0,fps:0,frames:0,skipped:0,stale:0,
     inference:0,age:0,luma:0,enhanced:false,width:0,height:0};
   const meter=document.createElement('canvas');
@@ -64,6 +67,7 @@ export function createVision(video,options={},onFrame=()=>{},onError=console.err
     const next=await detector(opts);
     if(closed){next.close();return}
     model=next;stats.engine='main';stats.processor=model.processor;
+    if(model.processor!==opts.processor)stats.fallback='Requested '+opts.processor+'; initialized '+model.processor;
   }
   let staleRun=0;
   async function initialize(){
@@ -72,6 +76,7 @@ export function createVision(video,options={},onFrame=()=>{},onError=console.err
         model=workerEngine();
         const info=await model.init(opts);
         stats.engine='worker';stats.processor=info.processor;
+        if(info.processor!==opts.processor)stats.fallback='Requested '+opts.processor+'; initialized '+info.processor;
         return;
       }catch(e){model?.close();model=null;stats.fallback=String(e)}
     }
@@ -95,7 +100,7 @@ export function createVision(video,options={},onFrame=()=>{},onError=console.err
       stream.getVideoTracks()[0].onended=()=>fail(Error('Camera disconnected'));
       video.muted=true;video.playsInline=true;video.srcObject=stream;await video.play();
       if(closed)return;
-      stats.width=video.videoWidth;stats.height=video.videoHeight;
+      stats.width=video.videoWidth;stats.height=video.videoHeight;stats.camera=stream.getVideoTracks()[0].label;stats.cameraSettings=stream.getVideoTracks()[0].getSettings();
       await initialize();
       if(closed)return;
       tracker.reset();since=performance.now();
@@ -118,11 +123,12 @@ export function createVision(video,options={},onFrame=()=>{},onError=console.err
       stats.cameraFPS=Math.round(captured*1000/(at-since));stats.fps=Math.round(processed*1000/(at-since));
       since=at;captured=processed=0;
     }
-    if(busy||(opts.limit&&at-submitted<1000/opts.limit-3)){stats.skipped++;return}
-    busy=true;submitted=at;
+    if(busy||(opts.limit&&at-submitted<1000/opts.limit-3)){stats.skipped++;report({kind:busy?'busy':'limited',at});return}
+    busy=true;submitted=at;report({kind:'submitted',at});
     processFrame(at,epoch).catch(fail).finally(()=>{busy=false});
   }
   async function processFrame(at,generation){
+    const probeStart=performance.now();
     if(at-sampled>=500){
       sampled=at;ctx.drawImage(video,0,0,64,36);
       const d=ctx.getImageData(0,0,64,36).data;
@@ -132,21 +138,24 @@ export function createVision(video,options={},onFrame=()=>{},onError=console.err
     }
     enhanced=opts.light==='on'||(opts.light==='auto'&&stats.luma<(enhanced?100:75));
     stats.enhanced=enhanced;
+    const probeMs=performance.now()-probeStart;
     let result;
     try{result=await model.detect(video,at,enhanced)}
     catch(e){
       if(closed)return;
-      await recover(e);return;
+      report({kind:'error',at,error:String(e)});await recover(e);return;
     }
     if(closed||generation!==epoch)return;
     stats.age=Math.round(performance.now()-at);stats.inference=Math.round(result.inference);
+    const event={kind:stats.age>250?'stale':'accepted',at,ageMs:performance.now()-at,inferenceMs:result.inference,prepMs:result.prep,bitmapMs:result.bitmapMs,rpcMs:result.rpcMs,probeMs,engine:stats.engine,processor:stats.processor,luma:stats.luma,enhanced:stats.enhanced};
+    report(event);
     if(stats.age>250){
       stats.stale++;tracker.reset();onFrame({at,ready:false,hands:[],consecutive:0,stale:true},stats);
       if(!closed&&++staleRun===3)await recover(Error('Tracking is too slow. Try Lite at 360p.'));
       return;
     }
     staleRun=0;processed++;
-    onFrame(tracker.update(result.landmarks,at,opts),stats);
+    onFrame(opts.rawHands?{at,rawHands:result.landmarks,handedness:result.handedness}:tracker.update(result.landmarks,at,opts),stats);
   }
   return {start,stop,stats,reset(){epoch++;tracker.reset()}};
 }
